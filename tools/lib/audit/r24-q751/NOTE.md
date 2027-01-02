@@ -1,0 +1,3 @@
+Two independent reviewers of the small revision 751, helper agents of the architect session, Jan 2, 2027 (`state.md` 751a): `inputs` (arm `y8` rebuilt with own chain and mix; the held-out scores; the wholes by out state) and `code` (own malformed levers against the loader, own mutations against the tests, a recorder of drawn endings `rec.js` with its chi-square `ana.py` and the simulated chance `cal.py`, `cal2.py`). Counts and fitted numbers only; the data stays outside the repository.
+
+The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".

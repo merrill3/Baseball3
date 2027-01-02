@@ -1,0 +1,11 @@
+plays 3360 all legal True
+kinds in the arm ['catch', 'dropIn', 'dropOut', 'fumble', 'wild'] ; out states per kind {'fumble': 2, 'wild': 2, 'catch': 2, 'dropOut': 2, 'dropIn': 2} ; base states {'fumble': [8, 8], 'wild': [8, 8], 'catch': [8, 8], 'dropOut': [8, 8], 'dropIn': [8, 8]}
+lists 80 endings 464 longest 8 shortest 2
+states by own plays {'30+': 22, '20-29': 5, 'under 20': 52, 'none': 1}
+largest |arm share - my share| 1.799e-07 at ('dropOut', 'two out', '13', (2, 3, 0, 4), 0.3704469, 0.3704470799308735)
+endings I have and the arm lacks 0 ; the arm has and I lack 0 ; an ending twice in a list 0
+lists not summing to 1 within 1e-9: 0 worst |sum-1| 0.00e+00 ; illegal endings 0 ; null/number misplaced 0
+smallest share 0.0000310 ; most decimal places written 99
+own counts recovered from the arm (share*(n+10)-10*chain) not equal to mine within .001: 0 largest gap 2.70e-05
+m that fits the arm best on a grid of .1: 10.0 (sum of squares 7.233e-13)
+top-level keys 102 ERR.steal present True

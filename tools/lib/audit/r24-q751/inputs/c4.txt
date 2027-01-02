@@ -1,0 +1,111 @@
+(1) INDEPENDENT PARSE: plays 3350 (legal 3350) against the session's 3360; by kind mine/session {'fumble': (1707, 1697), 'wild': (1109, 1113), 'catch': (194, 195), 'dropOut': (216, 216), 'dropIn': (124, 139)}
+   own counts: sum of |differences| over all states and endings 72
+   shares of y8 against the same form on my parse: endings compared 464, largest difference 0.1073, mean 0.00620, over .01: 70, over .02: 36, over .05: 19
+   the five largest: [dropIn, two out, 13] 0.107 (own plays session 5, mine 3); [dropIn, under, 23] 0.080 (own plays session 1, mine 0); [catch, under, 1] 0.077 (own plays session 4, mine 3); [dropIn, under, -] 0.076 (own plays session 58, mine 47); [dropIn, under, 12] 0.075 (own plays session 5, mine 6)
+   by kind, largest: fumble 0.0184, wild 0.0468, catch 0.0765, dropOut 0.0034, dropIn 0.1073
+
+(2) DO THE TWO OUT STATES OF A BASE STATE DIFFER? G statistic of the endings by out state, summed over base states; 4,000 shuffles of the out state within (kind, men on)
+   all kinds              states 40 plays 3360: G 288.2, shuffled mean 147.7 (sd 14.3), chance of as much by luck 0.0002
+   somebody on            states 35 plays 1284: G 279.7, shuffled mean 136.9 (sd 13.7), chance of as much by luck 0.0002
+   nobody on              states  5 plays 2076: G 8.5, shuffled mean 10.7 (sd 4.4), chance of as much by luck 0.6506
+   fumble                 states  8 plays 1697: G 70.7, shuffled mean 32.6 (sd 7.7), chance of as much by luck 0.0002
+   wild                   states  8 plays 1113: G 79.4, shuffled mean 38.3 (sd 7.6), chance of as much by luck 0.0005
+   catch                  states  8 plays  195: G 22.2, shuffled mean 20.4 (sd 4.6), chance of as much by luck 0.3182
+   dropOut                states  8 plays  216: G 75.0, shuffled mean 35.6 (sd 6.7), chance of as much by luck 0.0002
+   dropIn                 states  8 plays  139: G 40.7, shuffled mean 20.8 (sd 5.2), chance of as much by luck 0.0005
+   fumble, somebody on    states  7 plays  665: G 70.1, shuffled mean 30.5 (sd 7.5), chance of as much by luck 0.0002
+   wild, somebody on      states  7 plays  382: G 76.5, shuffled mean 36.1 (sd 7.3), chance of as much by luck 0.0002
+   catch, somebody on     states  7 plays   83: G 20.8, shuffled mean 19.3 (sd 4.4), chance of as much by luck 0.3352
+   dropOut, somebody on   states  7 plays   85: G 72.2, shuffled mean 32.2 (sd 6.3), chance of as much by luck 0.0002
+   dropIn, somebody on    states  7 plays   69: G 40.0, shuffled mean 18.8 (sd 4.8), chance of as much by luck 0.0005
+   base states with 5 plays in each out state: 25; with chance under .05: 9, under .01: 6, under .001: 4; they are: fumble 2 (0.0002), wild 2 (0.0002), dropOut 2 (0.0007), dropIn 1 (0.0010), wild 3 (0.0055), dropOut 1 (0.0077), dropIn 12 (0.0165), wild 1 (0.0385), fumble 3 (0.0495)
+
+(3) THE TEN PLAYS FROM A CHAIN THAT KNOWS THE OUTS (runner words keyed by out state first, then 747's ladder; batter word as 747), held-out, less the mix with 747's chain
+  ladder runner:
+     outs-chain everywhere less 747's chain everywhere: +0.0070 (0.0032) n 3360 [+0.013 -0.001 +0.009]
+     own +  5 of the outs-chain less y8's form: all -0.0028 (0.0024) n 3360 [+0.002 -0.010 -0.000] | somebody on -0.0064 (0.0062) n 1284 [+0.006 -0.027 -0.001]
+     own + 10 of the outs-chain less y8's form: all -0.0001 (0.0022) n 3360 [+0.004 -0.007 +0.001] | somebody on -0.0003 (0.0058) n 1284 [+0.012 -0.019 +0.003]
+     own + 20 of the outs-chain less y8's form: all +0.0007 (0.0024) n 3360 [+0.006 -0.006 +0.002] | somebody on +0.0010 (0.0062) n 1284 [+0.014 -0.016 +0.003]
+     own + 30 of the outs-chain less y8's form: all +0.0006 (0.0026) n 3360 [+0.006 -0.006 +0.001] | somebody on +0.0002 (0.0067) n 1284 [+0.014 -0.017 +0.002]
+     own + 10 of the outs-chain less y8's form, by kind: fumble -0.0029 (0.0029); wild -0.0003 (0.0044); catch -0.0022 (0.0070); dropOut +0.0086 (0.0106); dropIn +0.0251 (0.0069)
+     the same by out state: under +0.0007 (0.0017) n 2251 | two out -0.0018 (0.0058) n 1109
+  ladder allfirst:
+     outs-chain everywhere less 747's chain everywhere: +0.0081 (0.0033) n 3360 [+0.012 +0.003 +0.009]
+     own +  5 of the outs-chain less y8's form: all -0.0025 (0.0024) n 3360 [+0.002 -0.009 -0.000] | somebody on -0.0056 (0.0063) n 1284 [+0.005 -0.024 -0.001]
+     own + 10 of the outs-chain less y8's form: all +0.0003 (0.0023) n 3360 [+0.004 -0.005 +0.001] | somebody on +0.0007 (0.0059) n 1284 [+0.012 -0.015 +0.003]
+     own + 20 of the outs-chain less y8's form: all +0.0013 (0.0024) n 3360 [+0.005 -0.004 +0.002] | somebody on +0.0024 (0.0063) n 1284 [+0.013 -0.011 +0.003]
+     own + 30 of the outs-chain less y8's form: all +0.0013 (0.0026) n 3360 [+0.005 -0.003 +0.001] | somebody on +0.0018 (0.0068) n 1284 [+0.013 -0.010 +0.002]
+     own + 10 of the outs-chain less y8's form, by kind: fumble -0.0030 (0.0029); wild +0.0007 (0.0045); catch -0.0022 (0.0070); dropOut +0.0086 (0.0106); dropIn +0.0271 (0.0069)
+     the same by out state: under +0.0005 (0.0017) n 2251 | two out -0.0002 (0.0058) n 1109
+  ladder both:
+     outs-chain everywhere less 747's chain everywhere: +0.0057 (0.0035) n 3360 [+0.010 -0.000 +0.007]
+     own +  5 of the outs-chain less y8's form: all -0.0033 (0.0024) n 3360 [+0.001 -0.010 -0.002] | somebody on -0.0076 (0.0063) n 1284 [+0.004 -0.025 -0.003]
+     own + 10 of the outs-chain less y8's form: all -0.0009 (0.0023) n 3360 [+0.003 -0.006 -0.000] | somebody on -0.0017 (0.0059) n 1284 [+0.010 -0.017 +0.000]
+     own + 20 of the outs-chain less y8's form: all -0.0002 (0.0024) n 3360 [+0.004 -0.005 -0.000] | somebody on -0.0003 (0.0063) n 1284 [+0.012 -0.014 -0.000]
+     own + 30 of the outs-chain less y8's form: all -0.0003 (0.0026) n 3360 [+0.004 -0.005 -0.001] | somebody on -0.0011 (0.0068) n 1284 [+0.011 -0.014 -0.002]
+     own + 10 of the outs-chain less y8's form, by kind: fumble -0.0031 (0.0029); wild -0.0011 (0.0045); catch -0.0042 (0.0073); dropOut +0.0050 (0.0112); dropIn +0.0246 (0.0071)
+     the same by out state: under +0.0003 (0.0017) n 2251 | two out -0.0033 (0.0059) n 1109
+
+(4) KIND-BY-OUT-STATE WHOLES on MLB's own plays (ten wholes; not in 747's test, which has each kind whole and states with 30 plays)
+  y8: cells 130; past one error 20, past two 11, past three 6, largest 4.02
+       dropOut two out n 18: 1>2 27 for 6 of 100 (+4.0)
+       dropOut two out n 20: 2>3 18 for 0 of 100 (+3.9)
+       dropOut two out n 20: 2>H 77 for 95 of 100 (-3.6)
+       dropIn under n 22: 1>2 85 for 100 of 100 (-3.5)
+       dropOut under n 27: 2>H 43 for 19 of 100 (+3.3)
+       dropIn two out n 19: 2>H 56 for 84 of 100 (-3.3)
+       dropIn under n 12: 2>H 30 for 8 of 100 (+2.7)
+       dropIn two out n 19: 2>3 39 for 16 of 100 (+2.7)
+       dropIn under n 22: 1>3 12 for 0 of 100 (+2.7)
+       dropOut under n 31: 1>H 8 for 0 of 100 (+2.5)
+       dropOut under n 27: 2>3 50 for 70 of 100 (-2.3)
+  y7: cells 130; past one error 28, past two 16, past three 13, largest 7.49
+       dropIn under n 22: 1>2 68 for 100 of 100 (-7.5)
+       dropOut two out n 20: 2>3 30 for 0 of 100 (+6.4)
+       dropOut under n 27: 2>H 67 for 19 of 100 (+6.4)
+       dropOut two out n 18: 1>2 37 for 6 of 100 (+5.9)
+       dropOut two out n 20: 2>H 67 for 95 of 100 (-5.8)
+       dropIn under n 22: 1>3 24 for 0 of 100 (+5.7)
+       dropIn two out n 19: 2>H 41 for 84 of 100 (-5.2)
+       dropOut under n 31: 1>H 15 for 0 of 100 (+5.0)
+       dropOut under n 27: 2>3 30 for 70 of 100 (-4.6)
+       fumble two out n 95: 3>H 95 for 100 of 100 (-4.6)
+       fumble two out n 95: 3>3 5 for 0 of 100 (+4.6)
+       dropIn two out n 19: 2>3 51 for 16 of 100 (+4.3)
+       dropIn under n 12: 2>H 41 for 8 of 100 (+4.1)
+       dropOut two out n 18: 1>H 15 for 50 of 100 (-2.9)
+       dropIn two out n 25: 1>2 68 for 40 of 100 (+2.9)
+       dropOut under n 31: 1>2 37 for 61 of 100 (-2.7)
+  own + 10 of the outs-chain (fitted on the same plays): cells 130; past one error 20, past two 10, past three 2, largest 3.89
+       dropOut two out n 18: 1>2 27 for 6 of 100 (+3.9)
+       dropIn under n 22: 1>2 85 for 100 of 100 (-3.5)
+       dropOut under n 27: 2>H 41 for 19 of 100 (+2.9)
+       dropOut two out n 20: 2>3 13 for 0 of 100 (+2.9)
+       dropIn under n 22: 1>3 12 for 0 of 100 (+2.8)
+       dropIn two out n 19: 2>H 62 for 84 of 100 (-2.7)
+       dropIn two out n 19: 2>3 38 for 16 of 100 (+2.6)
+       dropOut two out n 20: 2>H 84 for 95 of 100 (-2.3)
+       dropIn under n 12: 2>H 27 for 8 of 100 (+2.3)
+       dropOut under n 27: 2>3 52 for 70 of 100 (-2.1)
+  747's chain everywhere: cells 130; past one error 46, past two 21, past three 15, largest 9.72
+       fumble two out n 164: 2>2 10 for 1 of 100 (+9.7)
+       dropIn under n 22: 1>2 68 for 100 of 100 (-7.5)
+       dropOut two out n 20: 2>3 30 for 0 of 100 (+6.4)
+       dropOut under n 27: 2>H 67 for 19 of 100 (+6.4)
+       wild two out n 98: 2>2 8 for 1 of 100 (+6.4)
+       dropOut two out n 18: 1>2 37 for 6 of 100 (+5.9)
+       dropOut two out n 20: 2>H 67 for 95 of 100 (-5.8)
+       dropIn under n 22: 1>3 24 for 0 of 100 (+5.7)
+       fumble two out n 95: 3>3 6 for 0 of 100 (+5.7)
+       fumble two out n 95: 3>H 94 for 100 of 100 (-5.7)
+       dropIn two out n 19: 2>H 41 for 84 of 100 (-5.2)
+       dropOut under n 31: 1>H 15 for 0 of 100 (+5.0)
+       dropOut under n 27: 2>3 30 for 70 of 100 (-4.6)
+       dropIn two out n 19: 2>3 52 for 16 of 100 (+4.3)
+       dropIn under n 12: 2>H 41 for 8 of 100 (+4.1)
+       dropOut two out n 18: 1>H 15 for 50 of 100 (-2.9)
+       dropIn two out n 25: 1>2 68 for 40 of 100 (+2.9)
+       dropOut under n 31: 1>2 37 for 61 of 100 (-2.7)
+       fumble under n 194: 2>2 13 for 20 of 100 (-2.4)
+       fumble under n 194: 2>3 57 for 49 of 100 (+2.2)
+       wild two out n 98: 2>H 47 for 57 of 100 (-2.0)
