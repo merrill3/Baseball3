@@ -45566,10 +45566,10 @@ MLB's plays under 10 degrees on my count, 127 a season: **first baseman's own fo
 | ours, the engine's own `dv`, paid (as written) | +1.12 (+1.08) | +.40 (+.50) | +.16 (.05) (+.27) |
 | ours, fair only, measured | +1.13 | +.68 | +.26 |
 
-- All launches: MLB all touched +.79, +1.67, +.39 (fair +.91, +.67, +.01); ours measured +1.00, +.56, +.25 paid, and +.23 from +2 to +4 by `dv`. **Ours hardly changes when fouls come in; MLB's changes a lot.**
+- All launches: MLB all touched +.79, +1.67, +.39 (fair +.91, +.67, +.01); ours measured +1.00, +.54, +.24 paid, and +.23 from +2 to +4 by `dv`. **Ours hardly changes when fouls come in; MLB's changes a lot.**
 - 🚩 **Why, looked at after:** MLB's fouls alone give +.18, +.61, +1.23. Their mean exit speed is flat at 78.5 to 80 up to the hitter's mean and reaches 91 past +6; ours by the lines +1.27, +.55, +.24. MLB's foul share also falls with bat speed, 54 to 29 of 100 (ours 42 to 32). Leaving out fouls past 20 degrees keeps it (+.49, +.71, +.69). About 15 of 100 MLB fouls have no exit speed (8 on slow swings, 16 on fast). **I can't tell whether that flat stretch is how fouls leave or how Savant reads them,** so neither MLB row should set a bend alone.
-- **Exit speed by stretch** (under -2, to +2, to +4, past), mean: MLB 83.0, 88.5, 92.0, 95.0; ours paid 85.8, 92.7, 96.0, 97.8. Quartiles and 90th past +4: MLB 84.9, 105.4, 109.0; ours 91.1, 106.3, 109.3. Our excess is at the bottom, not the top.
-- **Where fast swings sit, in bands 5 and 6:** past +2 MLB 46.9 (.8) at launch 10 to 25 and 50.4 on all; ours 38.5 and 39.9. Past +4 54.9 and 57.5; ours 40.2 and 41.7.
+- **Exit speed by stretch** (under -2, to +2, to +4, past), mean: MLB 83.0, 88.5, 92.0, 95.0; ours paid 85.8, 92.8, 96.0, 97.8. Quartiles and 90th past +4: MLB 84.9, 105.4, 109.0; ours 91.2, 106.4, 109.3. Our excess is at the bottom, not the top.
+- **Where fast swings sit, in bands 5 and 6:** past +2 MLB 46.9 (.8) at launch 10 to 25 and 50.4 on all; ours 38.6 and 40.0. Past +4 54.9 and 57.5; ours 40.3 and 41.8.
 
 **4. MLB's ridge with kind and height held too** (inside, met 12 inches deeper than 39.5; hard share lost): MLB 23.1 (1.1) with speeds held, **23.1 (1.1)** with kind and height as well; ours 9.9 (.4) and 9.0 (.4). Mean exit speed 9.3 and 3.5 mph. By launch (under 10, 10 to 25, 25 up): MLB 9.3, 37.0, 30.7; ours **-7.7**, 15.0, 19.9. Kind and height explain none of it.
 - **What cancels:** the glance's 21 of 100 against line fouls too few to pull; line fouls too many opposite against too few to pull (the whole put back looks right); MLB's fouls against its fair balls in the last piece (+1.23 and +.15); our deep bats near MLB's against far-out bats too slow.
