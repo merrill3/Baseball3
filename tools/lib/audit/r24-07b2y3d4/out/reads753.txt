@@ -98,3 +98,5 @@ V. THE GUARD: at every error draw in regular games, a season: the chances summed
   joined3  whole 1197.7 [1181 1211 1224 1175] | 994 ;  fumble 510.6|514  wild 294.6|288  catch 72.1|72  feedUp 196.9|0  dropOut 82.0|79  dropIn 41.4|41
   y8n      whole 1214.3 [1216 1252 1205 1184] | 1027 ;  fumble 525.4|538  wild 297.2|304  catch 72.7|66  feedUp 195.9|0  dropOut 82.2|80  dropIn 40.8|38
   joined3n whole 1219.5 [1220 1254 1207 1197] | 1043 ;  fumble 532.0|546  wild 296.0|296  catch 71.8|72  feedUp 196.1|0  dropOut 82.7|91  dropIn 40.8|39
+
+The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".

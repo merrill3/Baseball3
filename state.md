@@ -45803,3 +45803,86 @@ The slowest pitches stand out: ours miss 6.0 (.5) too many, and ours miss LESS t
   1. **The measuring is done for the bat.** No further measure before the plan. The target tables are saved (`r24-q752/turn/target_table.txt`: missed, foul, fair by 1 mph step and pitch kind; `r24-q752/fouls/target_table.txt`: foul share and fouls' speeds by launch and depth; `r24-q750/dirarc/target_table.txt`: bat speed by depth and side).
   2. **The architect writes the bat's plan as one paper next** (`docs/overhaul/r24/07b2g5-the-bats-plan.md`), checked by independent readers before any brief: which misses are one cause, the order, what each build may touch, its judging rows, which goal and which try each is under charter 5.11, and what is left for R2.5.
   3. **No bat build is dispatched before that paper.** The one build stays the errors' (751, then its judged play).
+
+### 753. Step 7b2y3d4: the judged play of arm `y8` (where men end after an error) on fresh seasons 699 to 702. **PASS: all four gates of 751a hold. (a) no problem in 38,887 games; (b) the largest gap in the chance of an error 2.10 standard errors, limit 3; (c) the drawn endings' chance .571, limit .02, the steal's largest gap 2.66 errors, limit 3 (the nearest thing to a miss); (d) on the 75, 0 and 2 rows for the null pair's 2, on the 30, 0 and 0 for 0, none past three** (Jan 2, 2027; `claude/r24-07b2y3d4`; seasons 699 to 702, now spent; `tools/lib/audit/r24-07b2y3d4/`, `plan.md` pushed before any was played; nothing in `js/`, `tools/tests` or `tweak.js`)
+**1. Proof, before any fresh season.** Seed 7: off `7aa3cff8`, `joined3` `98465d0a`, `y8` `3465cbbb`, `y8n` `8dd628a9`, all "all checks passed". On 631 to 634, `read751.txt`, `guard751.txt` and `states751.txt` came back byte for byte, the 75 and the 30 line for line. My marked copy plays the same games (the same checksums).
+
+**2. The gates**
+
+- **(a) PASS.** Every game of the 16 arm-seasons (each arm on all four, 9,720 to 9,723 games an arm) through the two calls behind "all checks passed": 0 problems.
+- **(b) PASS.** Chance a draw x1,000 (error from the draws):
+
+| | fumble | wild throw | feed | missed catch | outfield drop | infield drop |
+|---|---|---|---|---|---|---|
+| `y8` | 240.43 (1.07) | 8.950 (.025) | 41.51 (.08) | 2.441 (.011) | 2.485 (.007) | 4.890 (.010) |
+| `joined3` | 238.07 (1.10) | 8.899 (.025) | 41.75 (.08) | 2.468 (.011) | 2.473 (.007) | 4.890 (.010) |
+| Gap, in errors | +1.54 | +1.43 | **-2.10** | -1.77 | +1.15 | .00 |
+
+- **(c) PASS.** 4,068 endings drawn from all 80 lists, 79 cells with 5 or more expected: chi-square 43.2 where a sound build averages 45.4, simulated chance **.571**. By season .59, .98, .76, .72; by kind .29 to .68; under two out .65, two out .41. Of 4,061 endings checked in the log (7 more ended the game), all were the drawn one. Steal errors:
+
+| | Errors of chances | Of 100, for the lever | Gap, in errors | By season |
+|---|---|---|---|---|
+| Second, third empty | 408 of 8,294 | 4.92 for 4.84 | +.33 | +.4 +1.4 -.1 -.9 |
+| Second, third taken | 60 of 1,276 | 4.70 for 3.36 | **+2.66** | +2.0 +.7 +.5 +2.0 |
+| Third | 66 of 1,630 | 4.05 for 4.46 | -.81 | .0 -.4 -.7 -.5 |
+
+  - The +2.66 is inside the limit but uncommon: about 1 sound build in 40 has one of three that far out. `y8n`, the same lever on the same seasons, has 2.97 (-.78), and `y8` on 631 to 634 had 2.87 (-.98). So I read it as luck; that reading is mine, not the gate's.
+- **(d) PASS.** Rows past two errors, errors alike, own throws:
+
+| | `y8` against `joined3` | `y8` against `joined3n` | Null pair | Limit | Past three |
+|---|---|---|---|---|---|
+| The ground ball's 75 | 0 | 2 | 2 | 4 | none |
+| The steal's 30 | 0 | 0 | 0 | 2 | none |
+
+  - The two: infield hits by the slowest runners (+2.1, away from MLB), the catcher's double plays (+2.5, toward). Counting the 75 and the 30 together judges the same: 0 and 2 for 2.
+
+**3. The reads (no gate).** Season values in the order 699, 700, 701, 702.
+
+| | MLB | `y8` now | Each season | `y8` on 631 to 634 | `joined3` now |
+|---|---|---|---|---|---|
+| Cost over the out, runs | .833 (.012) | .801 (.007) | .80 .80 .80 .80 | .804 | .771 |
+| the batter's own out | .707 (.008) | .705 (.007) | .71 .71 .70 .70 | .707 | .664 |
+| a man ahead | 1.300 (.018) | 1.266 (.015) | 1.26 1.23 1.30 1.28 | 1.261 | 1.262 |
+| Bases given | .145 (.004) | .128 (.004) | .126 .127 .133 .125 | .119 | .081 |
+| Runs on the play a season | 283 | 190 | 169 198 206 189 | 192 | 133 |
+| Steal errors a season | 159 | 133 | 136 140 119 139 | 140 | 52 |
+| The chances' sum a season | | 1,223 | 1,224 1,234 1,238 1,196 | 1,223 | 1,198 |
+| Balls in play a game | 51.27 | 50.90 | 50.80 50.88 51.11 50.79 | 51.14 | 50.93 |
+| Runs a team-game | | 4.293 | 4.280 4.321 4.319 4.252 | 4.320 | 4.299 |
+
+- **Runs a team-game,** the error being the game's count's (.031) or the four seasons': `y8` less `joined3` **-.006 (.031)** [-.010 +.021 -.010 -.024] (751: -.013); `y8n` less `joined3n` +.028 (.036); the null pair, `joined3` less `joined3n`, -.004 (.036) (751: -.010).
+- Balls in play are lower than on 631 to 634 in all four arms (50.90 to 51.03), so that isn't `y8`.
+- Cost by kind, `y8` for MLB: fumble .700 for .729, wild .681 for .742, catch .663 for .733, outfield drop .925 for .890, infield drop .728 for .844, feed 1.275 for 1.288.
+
+**Our errors by base state, of 100, five kinds** (4,068 of ours, 3,360 of MLB's; bold: past two errors)
+
+| | nobody | 1st | 2nd | 1st+2nd | 3rd | 1st+3rd | 2nd+3rd | full |
+|---|---|---|---|---|---|---|---|---|
+| MLB | 61.8 (1.6) | 11.6 (.6) | 9.8 (.5) | 5.1 (.6) | 2.9 (.3) | 2.4 (.3) | 3.0 (.3) | 3.5 (.3) |
+| `y8` now | 64.9 (.7) | **14.7** (.6) | **7.2** (.6) | 5.4 (.4) | **2.0** (.2) | 2.8 (.3) | **1.5** (.2) | **1.5** (.2) |
+| Each season | 65 66 65 64 | 15.1 14.8 13.5 15.3 | 6.6 5.8 8.5 7.9 | 6.6 5.0 5.1 4.8 | 1.9 2.2 1.7 2.2 | 2.8 2.5 3.2 2.7 | 1.0 2.1 1.4 1.7 | 1.3 1.9 1.3 1.4 |
+| `y8` on 631 to 634 | 64.1 | 14.8 | 7.7 | 4.9 | 2.3 | 2.5 | 1.4 | 2.2 |
+
+- 751's finding stands on fresh seasons: too many with a man on first only, too few with men on second and third or the bases full. `joined3` has it too (14.4, 1.7, 1.9), so it isn't `y8`'s.
+
+**The man on second home after a drop, of 100** (error), runners in brackets
+
+| | MLB | `y8` now | Each season, home of runners | `y8` on 631 to 634 |
+|---|---|---|---|---|
+| Outfield drop, under two out | 19 (7) [27] | 48 (9) [29] | 4/6 1/3 6/14 3/6 | 49 [39] |
+| two out | 95 (5) [20] | 81 (8) [26] | 4/5 3/4 5/6 9/11 | 84 [19] |
+| whole | 51 (7) [47] | 64 (6) [55] | 8/11 4/7 11/20 12/17 | 60 [58] |
+| Infield drop, under two out | 8 (8) [12] | 20 (10) [15] | 0/3 1/4 1/4 1/4 | 39 [18] |
+| two out | 84 (8) [19] | 47 (13) [15] | 1/2 4/4 2/5 0/4 | 38 [8] |
+| whole | 55 (9) [31] | 33 (9) [30] | 1/5 5/8 3/9 1/8 | 38 [26] |
+
+- The miss 751a recorded shows again: after an outfield drop the man on second scores too often under two out (+2.5 errors) and somewhat too seldom with two out (-1.5); after an infield drop too seldom with two out (-2.4). A season has 2 to 14 such runners a row, so one season's value says little.
+
+**What cancels:** the outfield drop's two out states pull against each other, so its whole (64 for 51) looks better than its under-two-out half (48 for 19); the outfield drop costs more than MLB's while the other kinds cost less; too many errors with first only against too few with second and third or the bases full.
+
+**Told and got, 9 of 10.** Right: (1) the game whole; (2) gate (b) with its largest gap between 1 and 2.5; (4) gate (d); (5) the whole PASS; (6) the three costs; (7) runs on the play, bases given, steal errors; (8) errors by base state; (9) the drops by out state; (10) runs within .07. **Wrong: (3)**, in part: the chance was inside .1 to .9, but one steal class is past 2 errors.
+
+**Claude's defaults** (all in `plan.md` before a fresh row): the spread of the chances over the draws as gate (b)'s error; the 75 and the 30 each counted by itself; the regular games for (b), every game for (a) and (c); 20,000 simulated draws. **After rows were seen:** on the spent seasons only, a look at whether gate (b)'s error is honest (gaps between arms on single seasons have a root mean square of 1.11 where an honest error gives 1; the infield drop alone 1.52, so its error is somewhat too small; the gate was not changed). After the fresh rows, only the comparison with `y8n` and 751 under gate (c)'s table.
+**Used for gate (c):** the reviewers' statistic and simulation (`ana.py`, `cal.py`), no fault found. Their marked copy of the game isn't in the repository, so `marks753.py` puts the marks in again.
+**Not verified:** the seasons hold regular games only, so spring, postseason and quick games were checked only in the 1,000-game runs (`plan.md` had expected them in the seasons). The plays for gate (d) went through other recorders, not the checker; they hold the same number of games as the checked ones. `tools/test.js`, the boot check and the season test were not run: no code changed. **Faults in the work:** one wait counted the proof's extra arms and read too early, on spent seasons; run again when they were whole.
+*The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".*

@@ -83,3 +83,5 @@ RUNS a team-game by season
   y8n less joined3n -0.000 (0.018) [+0.033 -0.041 -0.020 +0.026]
   joined3 less joined3n -0.009 (0.022) [-0.073 +0.025 -0.006 +0.016]
   y8 less y8n -0.022 (0.040) [-0.066 +0.076 +0.007 -0.104]
+
+The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
