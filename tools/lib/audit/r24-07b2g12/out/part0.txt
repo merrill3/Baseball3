@@ -1,0 +1,10 @@
+MLB swings 976332 fair, foul, missed 356391 372109 247832 | of 100 missed, foul, fair 25.4 38.1 36.5 | by season {2024: ['25.5', '38.1', '36.4'], 2025: ['25.4', '37.9', '36.7'], 2026: ['25.3', '38.3', '36.4']}
+   no bat speed, of 100: missed, foul, fair 3.1 3.2 5.1 | under 50 mph 7.5 1.8 0.5 | a bat speed and no direction 0.0 0.0 0.0 | touched, a bat speed and no depth 0.0 | fouls with no launch 12.0
+   fastballs same pitch, a mph: missed, foul, fair +1.27 (0.04) | -2.30 (0.04) | +1.03 (0.04)
+   breaking same pitch, a mph: missed, foul, fair +0.28 (0.07) | -1.21 (0.04) | +0.92 (0.05)
+   off-speed same pitch, a mph: missed, foul, fair +1.01 (0.10) | -1.60 (0.10) | +0.59 (0.10)
+ours swings 1262838 fair, foul, missed 464375 483234 315229 | of 100 missed, foul, fair 25.0 38.3 36.8 | by season {631: ['25.0', '38.3', '36.7'], 632: ['24.9', '38.1', '37.0'], 633: ['24.9', '38.5', '36.7'], 634: ['25.1', '38.2', '36.7']}
+   no bat speed, of 100: missed, foul, fair 0.0 0.0 0.0 | under 50 mph 0.5 0.4 0.3 | a bat speed and no direction 0.0 0.0 0.0 | touched, a bat speed and no depth 0.0 | fouls with no launch 0.0
+   fastballs same pitch, a mph: missed, foul, fair +1.95 (0.02) | -1.36 (0.01) | -0.58 (0.02)
+   breaking same pitch, a mph: missed, foul, fair -0.15 (0.02) | +0.05 (0.02) | +0.10 (0.03)
+   off-speed same pitch, a mph: missed, foul, fair -0.09 (0.04) | +0.07 (0.01) | +0.02 (0.05)

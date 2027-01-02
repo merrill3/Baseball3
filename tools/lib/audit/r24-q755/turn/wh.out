@@ -1,0 +1,106 @@
+=== 5. within hitters (300 or more read balls); each hitter's own SD at fast over own SD at slow; across hitters
+  MLB by unit, step -4 vs +4    hitters 539 used 538 | ratio median 0.897 (quartiles 0.838, 0.964), under 1: 83 of 100 | mean shift median -8.3, median shift -14.6, mean falls in 90 of 100 | median n slow 86 fast 140
+  MLB by unit, d<=-3 vs d>=+3   hitters 539 used 539 | ratio median 0.902 (quartiles 0.855, 0.951), under 1: 88 of 100 | mean shift median -10.2, median shift -17.0, mean falls in 94 of 100 | median n slow 167 fast 245
+  MLB by bat, step -4 vs +4    hitters 515 used 514 | ratio median 0.897 (quartiles 0.840, 0.960), under 1: 84 of 100 | mean shift median -8.3, median shift -14.6, mean falls in 90 of 100 | median n slow 92 fast 154
+  MLB by bat, d<=-3 vs d>=+3   hitters 515 used 515 | ratio median 0.904 (quartiles 0.855, 0.950), under 1: 88 of 100 | mean shift median -10.3, median shift -17.2, mean falls in 94 of 100 | median n slow 180 fast 264
+  ours by unit, step -4 vs +4    hitters 1216 used 1214 | ratio median 0.948 (quartiles 0.877, 1.025), under 1: 67 of 100 | mean shift median -2.5, median shift -3.0, mean falls in 67 of 100 | median n slow 57 fast 96
+  ours by unit, d<=-3 vs d>=+3   hitters 1216 used 1216 | ratio median 0.934 (quartiles 0.881, 0.986), under 1: 81 of 100 | mean shift median -2.9, median shift -3.1, mean falls in 74 of 100 | median n slow 120 fast 177
+  ours by bat, step -4 vs +4    hitters 1238 used 1235 | ratio median 0.948 (quartiles 0.878, 1.024), under 1: 67 of 100 | mean shift median -2.5, median shift -2.8, mean falls in 67 of 100 | median n slow 59 fast 98
+  ours by bat, d<=-3 vs d>=+3   hitters 1238 used 1238 | ratio median 0.933 (quartiles 0.881, 0.987), under 1: 81 of 100 | mean shift median -2.9, median shift -3.1, mean falls in 74 of 100 | median n slow 123 fast 181
+
+  pooled inside cells, -4 against +4 (variance about each cell's own mean at each step)
+  -- MLB hitters with 300 or more read balls: 539
+  MLB hitter                                                 cells   539 weight  53388 | ratio 0.898 (0.004) | SD 36.2 > 32.6 | mean 14.8, shift -8.33 (0.26)
+  MLB hitter x 4 depth bands x strikes                       cells  3262 weight  33649 | ratio 0.840 (0.004) | SD 35.9 > 30.1 | mean 10.9, shift -1.17 (0.26)
+  MLB hitter x 4 depth x strikes x kind                      cells  3804 weight  26605 | ratio 0.849 (0.006) | SD 34.7 > 29.4 | mean 13.3, shift -3.39 (0.30)
+  MLB hitter x 4 depth x strikes x kind x height third       cells  2977 weight  14519 | ratio 0.832 (0.007) | SD 33.4 > 27.8 | mean 11.5, shift -0.14 (0.39)
+  MLB hitter x 4 depth x strikes, -2 against +2              cells  3926 weight  66803 | ratio 0.897 (0.003) | SD 34.2 > 30.7 | mean 12.0, shift -1.20 (0.20)
+  MLB hitter x 4 depth x strikes, -6 against +6              cells  2062 weight  13007 | ratio 0.828 (0.006) | SD 37.1 > 30.8 | mean 7.6, shift +0.39 (0.41)
+  -- ours hitters with 300 or more read balls: 1216
+  ours hitter                                                cells  1216 weight  69227 | ratio 0.947 (0.003) | SD 35.6 > 33.7 | mean 9.9, shift -2.48 (0.18)
+  ours hitter x 4 depth bands x strikes                      cells  8298 weight  54465 | ratio 0.961 (0.004) | SD 33.4 > 32.1 | mean 8.3, shift +1.09 (0.16)
+  ours hitter x 4 depth x strikes x kind                     cells  6951 weight  35849 | ratio 0.963 (0.005) | SD 32.6 > 31.3 | mean 12.1, shift -0.02 (0.19)
+  ours hitter x 4 depth x strikes x kind x height third      cells  4175 weight  16737 | ratio 0.968 (0.008) | SD 31.5 > 30.4 | mean 15.6, shift -1.01 (0.33)
+  ours hitter x 4 depth x strikes, -2 against +2             cells  9325 weight  93174 | ratio 0.984 (0.003) | SD 33.0 > 32.5 | mean 8.9, shift +0.38 (0.12)
+  ours hitter x 4 depth x strikes, -6 against +6             cells  5352 weight  24968 | ratio 0.941 (0.006) | SD 33.9 > 31.9 | mean 7.4, shift +2.19 (0.26)
+
+=== 7. the pitch held too: pooled inside cells without hitters, -4 against +4
+  MLB turn, kind x 3-inch depth x strikes (the packet's cells) cells    83 weight  39805 | ratio 0.841 (nan) | SD 35.9 > 30.2 | mean 11.6, shift -3.34 (nan)
+  MLB turn, + height in quarter feet                         cells   730 weight  35245 | ratio 0.817 (nan) | SD 35.5 > 29.0 | mean 8.7, shift -0.01 (nan)
+  MLB turn, + height and side in quarter feet                cells  2713 weight  27871 | ratio 0.833 (nan) | SD 34.9 > 29.1 | mean 11.3, shift -2.03 (nan)
+  MLB turn, + height, side, balls                            cells  3268 weight  19831 | ratio 0.829 (nan) | SD 34.6 > 28.7 | mean 13.9, shift -2.50 (nan)
+  MLB la alone, + height and side                            cells  2713 weight  27871 | ratio 0.862 (nan) | SD 32.9 > 28.4 | mean 19.0, shift -0.62 (nan)
+  MLB aa alone, + height and side                            cells  2713 weight  27871 | ratio 0.895 (nan) | SD 6.6 > 5.9 | mean 7.7, shift +1.40 (nan)
+  MLB turn, + height and side, low third                     cells  1294 weight   9387 | ratio 0.825 (nan) | SD 37.4 > 30.8 | mean -6.9, shift +1.29 (nan)
+  MLB turn, + height and side, mid third                     cells   925 weight   9210 | ratio 0.805 (nan) | SD 35.9 > 28.9 | mean 14.2, shift -1.96 (nan)
+  MLB turn, + height and side, high third                    cells   722 weight   8438 | ratio 0.877 (nan) | SD 30.6 > 26.9 | mean 29.2, shift -6.08 (nan)
+  MLB turn, + height and side, fastballs                     cells  1074 weight  15390 | ratio 0.825 (nan) | SD 32.9 > 27.2 | mean 21.5, shift -3.70 (nan)
+  MLB turn, + height and side, breaking                      cells  1034 weight   8967 | ratio 0.840 (nan) | SD 36.7 > 30.8 | mean 0.7, shift +0.35 (nan)
+  MLB turn, + height and side, off-speed                     cells   605 weight   3514 | ratio 0.841 (nan) | SD 38.5 > 32.4 | mean -6.5, shift -0.79 (nan)
+  MLB turn, + height and side, depth under 24                cells   552 weight   7318 | ratio 0.831 (nan) | SD 30.5 > 25.3 | mean 21.5, shift -3.82 (nan)
+  MLB turn, + height and side, 24 to 30                      cells   659 weight   8787 | ratio 0.836 (nan) | SD 33.6 > 28.1 | mean 19.3, shift -3.58 (nan)
+  MLB turn, + height and side, 30 to 36                      cells   678 weight   6159 | ratio 0.814 (nan) | SD 37.8 > 30.8 | mean 8.5, shift -1.21 (nan)
+  MLB turn, + height and side, 36 up                         cells   824 weight   5607 | ratio 0.851 (nan) | SD 38.8 > 33.0 | mean -11.5, shift +1.86 (nan)
+  MLB turn, + height and side, 2024                          cells  1176 weight   7131 | ratio 0.824 (nan) | SD 34.8 > 28.6 | mean 13.9, shift -2.63 (nan)
+  MLB turn, + height and side, 2025                          cells  1213 weight   7422 | ratio 0.833 (nan) | SD 34.3 > 28.6 | mean 14.6, shift -3.26 (nan)
+  MLB turn, + height and side, 2026                          cells  1123 weight   6643 | ratio 0.829 (nan) | SD 34.7 > 28.8 | mean 14.3, shift -2.14 (nan)
+   MLB shares of 100, -4 then the change to +4, inside cells:
+     packet's cells     turn over +30 (of read) 38.6 -12.0 | turn under -30 (of read) 17.3 -4.0 | fair 44.6 +10.7 | foul 25 up 32.1 -12.6 | foul 50 up 17.5 -7.9 | foul under 25 18.1 -0.2 | foul unread 5.2 +2.0
+     + height and side  turn over +30 (of read) 38.8 -11.0 | turn under -30 (of read) 17.6 -4.4 | fair 45.8 +9.0 | foul 25 up 32.3 -12.5 | foul 50 up 17.2 -7.1 | foul under 25 17.4 +0.0 | foul unread 4.4 +3.5
+  ours turn, kind x 3-inch depth x strikes (the packet's cells) cells    83 weight  66028 | ratio 0.974 (nan) | SD 32.4 > 31.6 | mean 7.2, shift +0.45 (nan)
+  ours turn, + height in quarter feet                        cells   793 weight  62291 | ratio 0.976 (nan) | SD 32.0 > 31.2 | mean 7.8, shift -0.20 (nan)
+  ours turn, + height and side in quarter feet               cells  3844 weight  53775 | ratio 0.978 (nan) | SD 31.9 > 31.2 | mean 8.4, shift -0.39 (nan)
+  ours turn, + height, side, balls                           cells  5676 weight  42643 | ratio 0.977 (nan) | SD 31.8 > 31.0 | mean 10.2, shift -0.45 (nan)
+  ours la alone, + height and side                           cells  3844 weight  53775 | ratio 0.979 (nan) | SD 32.0 > 31.3 | mean 16.6, shift +0.50 (nan)
+  ours aa alone, + height and side                           cells  3844 weight  53775 | ratio 0.995 (nan) | SD 4.6 > 4.5 | mean 8.2, shift +0.88 (nan)
+  ours turn, + height and side, low third                    cells  1653 weight  17498 | ratio 0.972 (nan) | SD 32.9 > 32.0 | mean -4.9, shift +0.66 (nan)
+  ours turn, + height and side, mid third                    cells  1285 weight  17491 | ratio 0.982 (nan) | SD 32.3 > 31.7 | mean 9.3, shift -0.41 (nan)
+  ours turn, + height and side, high third                   cells  1263 weight  17670 | ratio 0.981 (nan) | SD 30.3 > 29.7 | mean 21.1, shift -1.38 (nan)
+  ours turn, + height and side, fastballs                    cells  1562 weight  31918 | ratio 0.976 (nan) | SD 31.1 > 30.4 | mean 17.5, shift -0.67 (nan)
+  ours turn, + height and side, breaking                     cells  1367 weight  15521 | ratio 0.986 (nan) | SD 32.7 > 32.2 | mean -3.4, shift +0.22 (nan)
+  ours turn, + height and side, off-speed                    cells   915 weight   6336 | ratio 0.969 (nan) | SD 33.5 > 32.5 | mean -8.9, shift -0.46 (nan)
+  ours turn, + height and side, depth under 24               cells   763 weight  15114 | ratio 0.987 (nan) | SD 31.2 > 30.8 | mean 19.8, shift -0.72 (nan)
+  ours turn, + height and side, 24 to 30                     cells   849 weight  15911 | ratio 0.970 (nan) | SD 31.7 > 30.8 | mean 13.6, shift -0.62 (nan)
+  ours turn, + height and side, 30 to 36                     cells   910 weight  11367 | ratio 0.977 (nan) | SD 32.2 > 31.4 | mean 5.8, shift -0.24 (nan)
+  ours turn, + height and side, 36 up                        cells  1322 weight  11383 | ratio 0.980 (nan) | SD 32.7 > 32.0 | mean -11.5, shift +0.24 (nan)
+   ours shares of 100, -4 then the change to +4, inside cells:
+     packet's cells     turn over +30 (of read) 29.3 -0.5 | turn under -30 (of read) 16.7 -1.2 | fair 49.8 -0.3 | foul 25 up 27.1 +1.3 | foul 50 up 11.1 +0.3 | foul under 25 23.0 -1.0 | foul unread 0.0 +0.0
+     + height and side  turn over +30 (of read) 30.1 -1.2 | turn under -30 (of read) 15.7 -0.5 | fair 50.2 +0.1 | foul 25 up 28.1 +0.1 | foul 50 up 11.5 -0.3 | foul under 25 21.8 -0.2 | foul unread 0.0 +0.0
+
+=== 8. slopes a mph of d, |d|<=6, inside cells: fair share, fouls 25 up; and the turn on pitch height (degrees a foot) at each step
+  MLB fair        raw +1.90 | same depth +1.43 | same depth + height, side (quarter feet) +1.24 | same pitch (speed class, place, count) and depth +1.31
+  MLB foul 25 up  raw -2.28 | same depth -1.63 | same depth + height, side (quarter feet) -1.62 | same pitch (speed class, place, count) and depth -1.70
+  MLB foul 50 up  raw -0.75 | same depth -1.01 | same depth + height, side (quarter feet) -0.91 | same pitch (speed class, place, count) and depth -0.96
+  ours fair        raw +0.45 | same depth -0.02 | same depth + height, side (quarter feet) -0.00 | same pitch (speed class, place, count) and depth +0.00
+  ours foul 25 up  raw -0.34 | same depth +0.15 | same depth + height, side (quarter feet) +0.02 | same pitch (speed class, place, count) and depth +0.02
+  ours foul 50 up  raw -0.14 | same depth +0.04 | same depth + height, side (quarter feet) -0.03 | same pitch (speed class, place, count) and depth -0.03
+  MLB turn on height, degrees a foot, inside the packet's cells, by step:  17.2  16.6  17.2  16.9  16.5  16.7  16.4  16.5  16.9
+  MLB launch on height:  19.2  18.6  19.1  18.8  18.5  18.7  18.4  18.6  18.9 | climb on height:   2.0   2.0   1.8   1.9   2.0   2.0   2.0   2.1   2.0
+  MLB mean height of the pitch by step, ft (standardized):  2.48 2.50 2.48 2.45 2.41 2.35 2.31 2.28 2.27 | side (inside +): -0.03 -0.05 -0.06 -0.06 -0.05 -0.04 -0.02 -0.00 +0.02
+  ours turn on height, degrees a foot, inside the packet's cells, by step:   9.5   9.4   9.4   9.2   9.3   9.4   8.9   9.3   9.2
+  ours launch on height:  11.8  11.7  11.7  11.5  11.6  11.6  11.1  11.5  11.3 | climb on height:   2.3   2.3   2.3   2.3   2.3   2.3   2.2   2.3   2.1
+  ours mean height of the pitch by step, ft (standardized):  2.37 2.38 2.40 2.42 2.44 2.46 2.48 2.50 2.50 | side (inside +): +0.03 +0.01 -0.01 -0.03 -0.05 -0.08 -0.10 -0.11 -0.10
+
+=== 6. accounting: the turn at -4 and +4 (standardized), shares over +30 and under -30 of 100 read balls; then what a shift alone and a wider spread alone would make of +4
+  MLB actual -4: over+30 38.5 under-30 17.5 middle 44.0 | +4: over 26.8 under 13.4 middle 59.9
+     +4 as is                                     over+30 26.8 under-30 13.4 | launch 25 up (climb kept) 41.3, launch under -20 12.5
+     shift by the mean (+3.1)                     over+30 29.8 under-30 11.9 | launch 25 up (climb kept) 45.3, launch under -20 10.6
+     shift by the median (+7.1)                   over+30 34.0 under-30 10.0 | launch 25 up (climb kept) 51.0, launch under -20 8.3
+     spread x 1.228 about the mean, no shift      over+30 30.7 under-30 17.4 | launch 25 up (climb kept) 42.7, launch under -20 17.3
+     both (mean shift)                            over+30 33.3 under-30 15.9 | launch 25 up (climb kept) 46.2, launch under -20 15.7
+     -4 as is                                     over+30 38.5 under-30 17.5 | launch 25 up 49.8, launch under -20 16.7
+     of read balls at -4: fouls 25 up 33.4, of which turn over +30: 87 of 100; at +4: 21.2, 81 of 100
+     skew check, turn quantiles 5 10 25 50 75 90 95: -4 -62 -49 -15 18 44 57 63 | +4 -49 -37 -12 10 32 50 57
+     -4 median 18, root mean square above it 29.8, below it 47.5
+     +4 median 10, root mean square above it 28.5, below it 35.1
+  ours actual -4: over+30 29.8 under-30 16.3 middle 54.0 | +4: over 29.3 under 15.1 middle 55.6
+     +4 as is                                     over+30 29.3 under-30 15.1 | launch 25 up (climb kept) 47.1, launch under -20 14.3
+     shift by the mean (-0.5)                     over+30 28.8 under-30 15.3 | launch 25 up (climb kept) 45.9, launch under -20 14.9
+     shift by the median (-0.1)                   over+30 29.2 under-30 15.1 | launch 25 up (climb kept) 45.9, launch under -20 14.9
+     spread x 1.033 about the mean, no shift      over+30 30.1 under-30 15.8 | launch 25 up (climb kept) 46.9, launch under -20 15.4
+     both (mean shift)                            over+30 29.6 under-30 16.1 | launch 25 up (climb kept) 46.2, launch under -20 15.6
+     -4 as is                                     over+30 29.8 under-30 16.3 | launch 25 up 45.3, launch under -20 16.4
+     of read balls at -4: fouls 25 up 27.7, of which turn over +30: 73 of 100; at +4: 29.1, 70 of 100
+     skew check, turn quantiles 5 10 25 50 75 90 95: -4 -57 -42 -17 12 34 51 60 | +4 -54 -40 -15 13 34 50 59
+     -4 median 12, root mean square above it 29.2, below it 41.5
+     +4 median 13, root mean square above it 28.4, below it 40.0

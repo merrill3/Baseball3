@@ -1,0 +1,13 @@
+bip files 59 rows 373726 after dedupe 373726 kept 369751 distinct description codes 1
+foul files 59 rows 385204 after dedupe 385204 kept 385204 distinct description codes 1
+miss files 59 rows 256634 after dedupe 256634 kept 256634 distinct description codes 3
+all 1011589 after cross dedupe 1011589
+less COL home 976332
+MLB missed, foul, fair of 100: 25.4 38.1 36.5
+ours swings 1352575 less high parks 1262838
+ours missed, foul, fair of 100: 25.0 38.3 36.8
+ ours NaN share bs touched 0.000 missed 0.000
+ ours NaN share dep touched 0.000 missed 0.000
+ ours NaN share aa touched 0.000 missed 1.000
+ ours NaN share ad touched 0.000 missed 1.000
+ ours NaN share la touched 0.000 missed 1.000

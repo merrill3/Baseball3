@@ -1,0 +1,110 @@
+=== 0. base
+  MLB                                      n  57772  95368 | SD 39.2>31.9 ratio 0.814 | 90-10 106> 87 0.823 | IQR  58> 44 0.760 | past30 56.0>40.1 (over+30 38.5>26.8, under-30 17.5>13.4) | mean 11.4>8.3 median 18>10 
+  ours                                     n  79838 131966 | SD 35.6>34.4 ratio 0.968 | 90-10  93> 90 0.965 | IQR  51> 48 0.948 | past30 46.0>44.4 (over+30 29.8>29.3, under-30 16.3>15.1) | mean 7.8>8.3 median 12>13 
+
+=== 1. the tracker
+ a. noise added to OUR bat speed before the own mean and the step
+  ours +1.0 mph noise, seed 1              n  81114 130861 | SD 35.5>34.5 ratio 0.970 | 90-10  93> 90 0.967 | IQR  51> 48 0.954 | past30 45.9>44.3 (over+30 29.7>29.2, under-30 16.2>15.1) | mean 7.8>8.2 median 12>12 
+  ours +1.0 mph noise, seed 2              n  81159 130717 | SD 35.5>34.5 ratio 0.970 | 90-10  93> 90 0.968 | IQR  51> 48 0.949 | past30 46.0>44.3 (over+30 29.8>29.2, under-30 16.2>15.1) | mean 7.9>8.2 median 12>13 
+  ours +1.5 mph noise, seed 1              n  82953 128878 | SD 35.5>34.5 ratio 0.974 | 90-10  93> 90 0.971 | IQR  50> 48 0.961 | past30 45.7>44.4 (over+30 29.6>29.3, under-30 16.1>15.1) | mean 7.8>8.2 median 12>13 
+  ours +1.5 mph noise, seed 2              n  82743 129106 | SD 35.5>34.5 ratio 0.970 | 90-10  93> 90 0.968 | IQR  51> 48 0.952 | past30 46.2>44.2 (over+30 30.0>29.1, under-30 16.2>15.1) | mean 7.9>8.2 median 12>13 
+  ours +2.5 mph noise, seed 1              n  86741 121314 | SD 35.4>34.6 ratio 0.976 | 90-10  93> 90 0.976 | IQR  50> 49 0.965 | past30 45.7>44.4 (over+30 29.7>29.2, under-30 16.1>15.2) | mean 7.9>8.2 median 12>13 
+  ours +2.5 mph noise, seed 2              n  86184 121590 | SD 35.5>34.6 ratio 0.975 | 90-10  93> 90 0.972 | IQR  51> 49 0.962 | past30 46.0>44.5 (over+30 29.8>29.3, under-30 16.2>15.2) | mean 7.8>8.2 median 12>13 
+ b. noise added to MLB bat speed (more noise should pull a real narrowing toward 1)
+  MLB +1.0 mph noise                       n  58761  92684 | SD 38.9>32.1 ratio 0.825 | 90-10 105> 87 0.832 | IQR  58> 45 0.783 | past30 55.3>40.7 (over+30 37.9>27.3, under-30 17.3>13.5) | mean 11.3>8.5 median 17>11 
+  MLB +1.5 mph noise                       n  59944  90103 | SD 38.5>32.2 ratio 0.837 | 90-10 104> 88 0.842 | IQR  57> 45 0.795 | past30 54.8>41.1 (over+30 37.7>27.6, under-30 17.1>13.5) | mean 11.4>8.7 median 17>11 
+ c. parts of the turn, MLB and ours, read balls: SD at -8..+8 of launch alone, climb alone, corr(launch, climb)
+   MLB la  SD by step  36.5  36.2  36.0  34.6  32.8  31.3  30.5  30.7  32.3 | +4/-4 0.849 | 90-10 ratio 0.856
+   MLB aa  SD by step  10.8  10.4  10.0   9.7   9.3   9.0   8.8   8.9   9.5 | +4/-4 0.886 | 90-10 ratio 0.873
+   MLB u   SD by step  40.0  39.7  39.2  37.4  35.1  32.9  31.9  31.9  33.3 | +4/-4 0.814 | 90-10 ratio 0.823
+   MLB corr(la,aa) by step -0.19 -0.21 -0.20 -0.16 -0.11 -0.04 -0.02  0.00  0.05
+   ours la  SD by step  34.8  34.5  34.2  33.8  33.5  33.3  33.0  32.8  32.4 | +4/-4 0.967 | 90-10 ratio 0.967
+   ours aa  SD by step   8.6   8.5   8.5   8.5   8.5   8.5   8.3   8.3   8.1 | +4/-4 0.982 | 90-10 ratio 0.991
+   ours u   SD by step  36.3  35.9  35.6  35.3  34.9  34.7  34.4  34.3  33.7 | +4/-4 0.968 | 90-10 ratio 0.965
+   ours corr(la,aa) by step -0.05 -0.05 -0.05 -0.05 -0.04 -0.04 -0.05 -0.06 -0.05
+ d. climb (attack angle) SD on MISSED swings by step of d (MLB only; no ball involved), inside kind x strikes, raw
+   n   8064  12672  19954  29454  38659  41768  32595  15931   4731
+   SD   15.1   14.7   13.9   13.1   12.0   11.0   10.0    9.1    8.6
+   IQR   25.2   25.0   23.5   21.6   19.3   17.0   14.9   12.9   11.7
+
+=== 2. selection (each subset standardized to MLB's own mix of that subset)
+  height thirds cut at 2.14, 2.68 ft
+  MLB in zone                              n  40106  82489 | SD 38.7>31.3 ratio 0.809 | 90-10 105> 85 0.809 | IQR  55> 43 0.776 | past30 57.4>39.9 (over+30 41.9>27.9, under-30 15.4>12.0) | mean 14.5>9.9 median 21>12 
+  ours in zone                             n  54875 112973 | SD 35.1>34.1 ratio 0.973 | 90-10  92> 89 0.972 | IQR  49> 47 0.957 | past30 45.7>44.1 (over+30 30.5>29.8, under-30 15.2>14.3) | mean 8.9>9.1 median 14>13 
+  MLB out of zone                          n  17663  12869 | SD 39.4>33.8 ratio 0.858 | 90-10 105> 90 0.861 | IQR  62> 50 0.800 | past30 52.6>41.6 (over+30 29.9>20.4, under-30 22.6>21.2) | mean 3.9>-0.3 median 8>1 
+  ours out of zone                         n  24957  18980 | SD 36.7>35.6 ratio 0.972 | 90-10  96> 93 0.965 | IQR  54> 52 0.962 | past30 46.7>45.8 (over+30 27.5>27.4, under-30 19.2>18.3) | mean 4.8>5.2 median 9>9 
+  MLB under two strikes                    n  29587  67890 | SD 40.0>31.9 ratio 0.797 | 90-10 108> 87 0.806 | IQR  60> 44 0.740 | past30 57.7>40.3 (over+30 39.8>27.2, under-30 18.0>13.0) | mean 11.6>8.7 median 18>11 
+  ours under two strikes                   n  42432  92947 | SD 35.4>34.2 ratio 0.966 | 90-10  92> 89 0.966 | IQR  50> 48 0.948 | past30 45.8>44.0 (over+30 29.7>29.1, under-30 16.1>14.9) | mean 8.0>8.5 median 13>13 
+  MLB two strikes                          n  28185  27478 | SD 37.8>32.0 ratio 0.845 | 90-10 102> 87 0.855 | IQR  56> 45 0.799 | past30 53.1>39.9 (over+30 36.3>25.9, under-30 16.8>14.0) | mean 11.0>7.7 median 17>10 
+  ours two strikes                         n  37406  39019 | SD 35.9>34.9 ratio 0.972 | 90-10  94> 91 0.965 | IQR  52> 49 0.951 | past30 46.4>45.0 (over+30 29.8>29.6, under-30 16.6>15.4) | mean 7.6>8.0 median 12>12 
+  MLB 0 strikes                            n  12133  33610 | SD 40.1>31.9 ratio 0.795 | 90-10 108> 87 0.801 | IQR  60> 45 0.743 | past30 58.9>40.7 (over+30 41.2>28.0, under-30 17.7>12.7) | mean 12.8>9.4 median 20>11 
+  ours 0 strikes                           n  19195  45134 | SD 34.9>33.9 ratio 0.970 | 90-10  91> 88 0.968 | IQR  49> 47 0.952 | past30 45.3>44.1 (over+30 30.2>30.0, under-30 15.1>14.1) | mean 8.9>9.4 median 13>14 
+  MLB 1 strike                             n  17454  34276 | SD 39.9>31.8 ratio 0.799 | 90-10 107> 87 0.813 | IQR  60> 44 0.741 | past30 56.8>40.0 (over+30 38.6>26.6, under-30 18.2>13.4) | mean 10.7>8.1 median 17>10 
+  ours 1 strike                            n  23234  47807 | SD 35.8>34.4 ratio 0.962 | 90-10  93> 90 0.962 | IQR  51> 48 0.942 | past30 46.3>43.8 (over+30 29.4>28.3, under-30 16.9>15.5) | mean 7.2>7.7 median 12>12 
+  MLB low third                            n  15400  36247 | SD 39.1>32.0 ratio 0.819 | 90-10 105> 87 0.828 | IQR  63> 46 0.725 | past30 52.6>38.4 (over+30 19.9>15.4, under-30 32.7>23.1) | mean -8.4>-4.3 median -7>-4 
+  ours low third                           n  25594  39782 | SD 35.4>34.7 ratio 0.979 | 90-10  92> 90 0.972 | IQR  53> 51 0.965 | past30 43.1>41.4 (over+30 17.6>18.0, under-30 25.4>23.4) | mean -4.6>-3.1 median -3>-1 
+  MLB mid third                            n  15853  37050 | SD 38.8>30.5 ratio 0.787 | 90-10 105> 82 0.783 | IQR  59> 42 0.717 | past30 54.9>39.7 (over+30 37.3>29.0, under-30 17.6>10.8) | mean 10.1>11.2 median 16>13 
+  ours mid third                           n  24146  47180 | SD 34.5>33.7 ratio 0.977 | 90-10  90> 87 0.971 | IQR  48> 47 0.968 | past30 43.9>43.0 (over+30 29.0>28.7, under-30 14.9>14.3) | mean 8.1>8.5 median 12>12 
+  MLB high third                           n  26512  22035 | SD 31.6>28.1 ratio 0.887 | 90-10  77> 71 0.917 | IQR  41> 39 0.948 | past30 58.9>44.6 (over+30 52.7>39.8, under-30 6.2>4.8) | mean 26.7>21.6 median 32>22 
+  ours high third                          n  30089  44960 | SD 31.9>31.3 ratio 0.980 | 90-10  82> 81 0.989 | IQR  41> 41 0.989 | past30 50.6>47.9 (over+30 42.6>39.7, under-30 8.0>8.2) | mean 20.2>18.5 median 25>23 
+  MLB fastballs                            n  35412  56497 | SD 35.7>29.6 ratio 0.829 | 90-10  94> 78 0.835 | IQR  48> 41 0.843 | past30 58.6>40.7 (over+30 47.3>32.0, under-30 11.3>8.7) | mean 20.3>14.2 median 27>16 
+  ours fastballs                           n  49844  77327 | SD 32.6>31.6 ratio 0.969 | 90-10  85> 82 0.972 | IQR  44> 42 0.956 | past30 48.0>46.4 (over+30 38.3>37.3, under-30 9.7>9.2) | mean 16.7>16.6 median 21>21 
+  MLB breaking                             n  15245  25167 | SD 40.1>32.8 ratio 0.817 | 90-10 109> 90 0.830 | IQR  63> 46 0.724 | past30 52.2>38.9 (over+30 26.5>20.3, under-30 25.6>18.7) | mean -0.1>1.8 median 4>3 
+  ours breaking                            n  20167  37773 | SD 35.5>34.7 ratio 0.976 | 90-10  93> 90 0.975 | IQR  52> 50 0.960 | past30 42.5>41.1 (over+30 18.0>18.9, under-30 24.5>22.2) | mean -3.9>-2.1 median -2>0 
+  MLB off-speed                            n   7115  13704 | SD 40.5>33.6 ratio 0.831 | 90-10 110> 93 0.845 | IQR  64> 46 0.727 | past30 51.6>40.1 (over+30 21.1>16.3, under-30 30.5>23.8) | mean -6.9>-4.7 median -5>-4 
+  ours off-speed                           n   9827  16866 | SD 35.5>34.6 ratio 0.974 | 90-10  93> 90 0.970 | IQR  53> 51 0.954 | past30 43.9>41.9 (over+30 14.6>14.2, under-30 29.3>27.6) | mean -8.8>-8.1 median -8>-6 
+  MLB bat speed 60 up                      n  56976  95368 | SD 39.3>31.9 ratio 0.813 | 90-10 106> 87 0.822 | IQR  59> 44 0.757 | past30 56.1>40.1 (over+30 38.4>26.7, under-30 17.6>13.4) | mean 11.3>8.3 median 17>10 
+  ours bat speed 60 up                     n  79287 131966 | SD 35.6>34.4 ratio 0.968 | 90-10  93> 90 0.965 | IQR  51> 48 0.948 | past30 46.0>44.4 (over+30 29.7>29.3, under-30 16.3>15.1) | mean 7.8>8.3 median 12>12 
+  MLB bat speed 65 up                      n  44387  95368 | SD 39.8>32.0 ratio 0.805 | 90-10 107> 87 0.815 | IQR  60> 45 0.743 | past30 56.4>40.1 (over+30 38.2>26.5, under-30 18.2>13.6) | mean 10.9>8.1 median 17>10 
+  ours bat speed 65 up                     n  62993 131964 | SD 35.5>34.4 ratio 0.969 | 90-10  93> 90 0.966 | IQR  51> 48 0.953 | past30 45.5>44.1 (over+30 29.2>28.8, under-30 16.3>15.3) | mean 7.5>7.9 median 12>12 
+  MLB in zone, <2 strikes, 60 up           n  21891  59614 | SD 39.5>31.3 ratio 0.793 | 90-10 108> 85 0.789 | IQR  57> 43 0.764 | past30 58.8>40.0 (over+30 42.8>28.2, under-30 15.9>11.8) | mean 14.4>10.1 median 22>12 
+  ours in zone, <2 strikes, 60 up          n  30383  80894 | SD 35.0>33.9 ratio 0.970 | 90-10  91> 89 0.970 | IQR  49> 47 0.952 | past30 45.7>43.7 (over+30 30.4>29.3, under-30 15.3>14.3) | mean 8.9>9.0 median 14>13 
+  MLB in zone, <2 str, 60 up, fastballs    n  14859  38311 | SD 36.3>29.2 ratio 0.807 | 90-10  94> 77 0.817 | IQR  48> 41 0.849 | past30 60.8>40.5 (over+30 50.0>32.3, under-30 10.9>8.2) | mean 21.5>14.6 median 30>16 
+  ours in zone, <2 str, 60 up, fastballs   n  21495  51460 | SD 32.6>31.7 ratio 0.970 | 90-10  84> 82 0.972 | IQR  43> 42 0.963 | past30 47.0>45.2 (over+30 36.9>35.7, under-30 10.2>9.6) | mean 15.7>15.6 median 20>20 
+  MLB in zone, <2 str, 60 up, FB, mid third n   4468  16778 | SD 37.9>28.7 ratio 0.757 | 90-10 102> 76 0.740 | IQR  55> 40 0.730 | past30 58.6>40.8 (over+30 44.5>33.1, under-30 14.1>7.7) | mean 15.8>15.3 median 24>17 
+  ours in zone, <2 str, 60 up, FB, mid third n   7864  20195 | SD 32.3>31.8 ratio 0.986 | 90-10  83> 82 0.989 | IQR  43> 42 0.984 | past30 44.7>44.0 (over+30 34.2>34.0, under-30 10.5>10.0) | mean 13.9>14.5 median 18>18 
+  MLB fair balls                           n  24900  57341 | SD 30.8>26.0 ratio 0.844 | 90-10  77> 66 0.854 | IQR  38> 33 0.872 | past30 31.1>24.3 (over+30 19.5>16.2, under-30 11.6>8.1) | mean 5.0>5.6 median 7>6 
+  ours fair balls                          n  37765  67368 | SD 28.9>28.0 ratio 0.968 | 90-10  71> 68 0.965 | IQR  37> 35 0.956 | past30 28.7>27.2 (over+30 19.4>18.1, under-30 9.3>9.1) | mean 6.5>5.9 median 7>7 
+  MLB fouls                                n  32862  38007 | SD 44.0>38.4 ratio 0.873 | 90-10 116>102 0.883 | IQR  69> 64 0.926 | past30 76.8>63.1 (over+30 54.6>42.5, under-30 22.2>20.5) | mean 17.1>12.8 median 34>22 
+  ours fouls                               n  42067  64586 | SD 40.7>39.4 ratio 0.966 | 90-10 106>103 0.968 | IQR  67> 63 0.939 | past30 63.5>61.5 (over+30 41.7>41.5, under-30 21.8>20.0) | mean 10.9>11.8 median 23>23 
+  share of touched balls at -4 / +4 that are: (MLB, then ours; standardized)
+    MLB two strikes    37.7 / 37.7
+    MLB out of zone    32.3 / 13.9
+    MLB under 60 mph   1.3 / 0.0
+    MLB low third      31.3 / 37.6
+    MLB high third     41.6 / 23.9
+    ours two strikes    37.7 / 37.7
+    ours out of zone    32.4 / 15.7
+    ours under 60 mph   0.7 / 0.0
+    ours low third      35.0 / 28.4
+    ours high third     34.2 / 36.9
+
+=== 3. the unread fouls (MLB)
+  unread as: down (same step)              n  60990 102215 | SD 41.2>34.4 ratio 0.836 | 90-10 111> 95 0.858 | IQR  65> 50 0.771 | past30 58.2>44.4 (over+30 36.4>24.8, under-30 21.8>19.6) | mean 7.8>4.0 median 15>7 
+  unread as: up (same step)                n  60990 102215 | SD 39.4>33.0 ratio 0.838 | 90-10 106> 89 0.846 | IQR  59> 49 0.824 | past30 58.3>44.5 (over+30 41.7>32.1, under-30 16.6>12.4) | mean 13.8>11.7 median 21>13 
+  unread as: anyfoul (same step)           n  60990 102215 | SD 39.3>32.6 ratio 0.830 | 90-10 106> 89 0.843 | IQR  58> 46 0.787 | past30 57.0>41.6 (over+30 39.6>27.3, under-30 17.4>14.3) | mean 12.0>8.1 median 19>10 
+  unread as: mean (same step)              n  60990 102215 | SD 38.1>30.7 ratio 0.806 | 90-10 104> 84 0.815 | IQR  55> 40 0.728 | past30 53.0>37.2 (over+30 36.4>24.8, under-30 16.6>12.4) | mean 11.6>8.2 median 15>7 
+  unread as: tails (same step)             n  60990 102215 | SD 41.5>35.3 ratio 0.850 | 90-10 114> 98 0.863 | IQR  62> 49 0.790 | past30 58.4>44.5 (over+30 39.1>28.3, under-30 19.3>16.2) | mean 10.7>7.7 median 18>10 
+  BOUND up: mean at -4, 5/95 tails at +4   n  60990 102215 | SD 38.1>35.3 ratio 0.925 | 90-10 104> 98 0.947 | IQR  55> 49 0.899 | past30 53.0>44.5 (over+30 36.4>28.4, under-30 16.6>16.1) | mean 11.6>7.8 median 15>10 
+  BOUND down: tails at -4, mean at +4      n  60990 102215 | SD 41.5>30.7 ratio 0.741 | 90-10 114> 84 0.741 | IQR  62> 40 0.639 | past30 58.4>37.2 (over+30 39.1>24.8, under-30 19.3>12.4) | mean 10.7>8.2 median 18>7 
+  mean at -4, beaten down at +4            n  60990 102215 | SD 38.1>34.4 ratio 0.903 | 90-10 104> 95 0.920 | IQR  55> 50 0.917 | past30 53.0>44.4 (over+30 36.4>24.8, under-30 16.6>19.6) | mean 11.6>4.1 median 15>7 
+  mean at -4, 50 up at +4                  n  60990 102215 | SD 38.1>33.0 ratio 0.867 | 90-10 104> 89 0.862 | IQR  55> 49 0.890 | past30 53.0>44.5 (over+30 36.4>32.1, under-30 16.6>12.4) | mean 11.6>11.7 median 15>13 
+  unread of 100 touched by step 4.6 4.7 5.4 6.0 6.4 7.3 7.3 7.1 4.5 | unread with a climb reading 1.000
+
+=== 4. depth: inside each 6-inch band (mix: MLB's cells of the band)
+  MLB depth -99 to 12                      n   2923    184 | SD 25.3>24.6 ratio 0.972 | 90-10  61> 49 0.812 | IQR  28> 27 0.977 | past30 51.4>43.9 (over+30 45.5>38.4, under-30 5.9>5.5) | mean 21.4>19.6 median 28>23 
+  ours depth -99 to 12                     n   2578    126 | SD 33.3>31.3 ratio 0.939 | 90-10  88> 74 0.838 | IQR  47> 45 0.968 | past30 56.2>62.4 (over+30 49.7>56.2, under-30 6.5>6.3) | mean 25.8>29.9 median 30>37 
+  MLB depth 12 to 18                       n   8697   1709 | SD 28.0>25.8 ratio 0.922 | 90-10  66> 66 0.992 | IQR  34> 34 1.000 | past30 56.3>41.1 (over+30 50.2>35.2, under-30 6.1>5.9) | mean 23.4>17.3 median 30>20 
+  ours depth 12 to 18                      n   9767   2469 | SD 32.3>32.0 ratio 0.991 | 90-10  85> 85 0.995 | IQR  44> 44 1.001 | past30 52.9>52.4 (over+30 45.5>45.1, under-30 7.4>7.3) | mean 22.4>21.7 median 26>26 
+  MLB depth 18 to 24                       n  15792   9519 | SD 31.1>27.6 ratio 0.886 | 90-10  76> 72 0.943 | IQR  40> 38 0.934 | past30 57.9>39.6 (over+30 50.4>32.6, under-30 7.5>7.0) | mean 23.6>15.3 median 30>17 
+  ours depth 18 to 24                      n  19476  19056 | SD 32.2>31.6 ratio 0.980 | 90-10  85> 83 0.975 | IQR  44> 43 0.965 | past30 49.3>48.2 (over+30 40.4>39.8, under-30 8.9>8.4) | mean 18.6>18.2 median 23>23 
+  MLB depth 24 to 30                       n  14080  23783 | SD 36.4>29.8 ratio 0.820 | 90-10  96> 80 0.833 | IQR  52> 42 0.794 | past30 58.6>39.7 (over+30 46.9>30.6, under-30 11.7>9.1) | mean 20.0>13.3 median 27>15 
+  ours depth 24 to 30                      n  19165  39232 | SD 32.9>31.6 ratio 0.963 | 90-10  85> 83 0.972 | IQR  46> 43 0.945 | past30 45.7>44.3 (over+30 34.5>33.6, under-30 11.2>10.7) | mean 13.3>13.5 median 18>18 
+  MLB depth 30 to 36                       n   8172  29198 | SD 40.7>32.2 ratio 0.791 | 90-10 112> 89 0.801 | IQR  64> 45 0.703 | past30 54.8>39.1 (over+30 35.0>25.4, under-30 19.8>13.7) | mean 8.9>7.7 median 13>8 
+  ours depth 30 to 36                      n  13551  37117 | SD 33.5>32.3 ratio 0.965 | 90-10  88> 84 0.955 | IQR  48> 45 0.947 | past30 41.8>40.0 (over+30 26.1>25.8, under-30 15.7>14.2) | mean 6.1>6.9 median 11>11 
+  MLB depth 36 to 42                       n   4611  19760 | SD 40.8>33.5 ratio 0.821 | 90-10 111> 93 0.838 | IQR  64> 45 0.707 | past30 51.9>39.3 (over+30 22.0>18.6, under-30 29.9>20.6) | mean -5.1>-0.5 median -4>-1 
+  ours depth 36 to 42                      n   8615  22830 | SD 33.6>32.8 ratio 0.975 | 90-10  87> 85 0.979 | IQR  49> 46 0.947 | past30 39.5>37.5 (over+30 18.3>17.9, under-30 21.3>19.6) | mean -1.6>-0.8 median 2>3 
+  MLB depth 42 to 48                       n   2462   8682 | SD 40.5>34.5 ratio 0.853 | 90-10 109> 91 0.838 | IQR  60> 50 0.839 | past30 53.6>43.9 (over+30 14.7>13.4, under-30 39.0>30.5) | mean -15.6>-9.9 median -16>-10 
+  ours depth 42 to 48                      n   4449   8760 | SD 34.5>33.5 ratio 0.971 | 90-10  90> 87 0.966 | IQR  51> 49 0.962 | past30 47.8>44.4 (over+30 8.2>7.3, under-30 39.7>37.2) | mean -18.5>-17.7 median -19>-17 
+  MLB depth 48 to 999                      n   1035   2533 | SD 39.0>35.1 ratio 0.898 | 90-10 100> 89 0.887 | IQR  57> 51 0.892 | past30 59.6>48.1 (over+30 8.5>9.3, under-30 51.1>38.9) | mean -27.0>-18.0 median -32>-17 
+  ours depth 48 to 999                     n   2237   2376 | SD 31.8>31.5 ratio 0.991 | 90-10  83> 84 1.006 | IQR  42> 44 1.045 | past30 70.1>62.3 (over+30 1.5>2.0, under-30 68.6>60.3) | mean -41.7>-36.6 median -45>-38 
