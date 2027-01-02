@@ -10,7 +10,7 @@ MLB alone fixes the rows, their errors, the pass rule and how often a right mode
 - **Unread fouls (no launch or speed), both ways:** way 1 = as recorded (A: of 100 touched, an unread foul is a foul and not one "25 up"; B, D: left out; C: of read fouls). Way 2 = they are like the read fouls of their own step and kind (their weight goes to those). C's squared-up share, way 2: none of them squared up.
 - Ways: all; 2024; 2025; 2026; even; odd (the game's number); INPUT = even games of 2024 and 2025; JUDGED = all of 2026 and the odd games of 2024 and 2025.
 
-## Rows (117)
+## Rows (129)
 - **A (36):** fair of 100 touched, 9 steps; fouls launched 25 up of 100 touched, 9 steps; both at -4, 0, +4 for each kind (18; the kind's own mix).
 - **B (18):** the turn = launch less the bat's climb, less its cell's mean, widened by n/(n-1) for the mean's own error: SD, 9 steps; middle half's width, 9 steps.
 - **C (17):** of 100 fouls with a speed and a tracked bat (50 mph up), squared up (exit speed at .8 or more of 1.23 x bat + .2116 x pitch); fouls' exit speed at the 25th, 50th, 75th, 90th in four launch classes (every read foul). As played, no holds.
@@ -23,7 +23,7 @@ MLB alone fixes the rows, their errors, the pass rule and how often a right mode
 The larger of (i) the sampling error, from resampling whole games inside each year (400 draws), and (ii) the years' SD over root 3. For JUDGED, (i) is its own and (ii) is the full years'. A model's: the same from its seasons (root 4). A miss in errors: z = (model - MLB) / hypot(both errors). With two ways about unread fouls, a model with none unread is measured to the nearer way, and z = 0 between them.
 
 ## Inputs and judged rows: the rule
-An **input** is a fitted summary on INPUT: for each kind of row in A, B, D (and C's squared-up share and median foul speed) the weighted straight line over the 9 steps: slope a mph and level at d = 0. F's inputs: the SD, mph an inch (all), mph for 10 degrees, on INPUT. E has none. A **judged** row is one of the 117 on JUDGED. No summary on JUDGED may size a candidate; no single step's value on INPUT may either. *F's judged rows repeat its inputs on other games: they test constants, not form. Said for each group in the report.*
+An **input** is a fitted summary on INPUT: for each kind of row in A, B, D (and C's squared-up share and median foul speed) the weighted straight line over the 9 steps: slope a mph and level at d = 0. F's inputs: the SD, mph an inch (all), mph for 10 degrees, on INPUT. E has none. A **judged** row is one of the 129 on JUDGED. No summary on JUDGED may size a candidate; no single step's value on INPUT may either. *F's judged rows repeat its inputs on other games: they test constants, not form. Said for each group in the report.*
 
 ## The pass rule (fixed here)
 **In each group no more than k rows past two errors, and none past four; k = the smallest number a right model passes 9 times in 10.** All groups together: every group at once. If a right model passes that under 9 in 10, k is raised by one in the largest groups first, in the order A, D, B, C, E, F, until it is 9 in 10; both are reported.
