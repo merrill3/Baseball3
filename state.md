@@ -46055,3 +46055,249 @@ The slowest pitches stand out: ours miss 6.0 (.5) too many, and ours miss LESS t
   3. **Seeds 699 to 702 are spent; 703 to 706, held for a re-judge, are free again** (unplayed).
   4. **Next engine work: home on a ground ball** (738a), opened by its first sheet on a scratch copy (step 7b2q12, report 756; brief `07b2q12-home-on-a-grounder-sheet-1.md`): the infield in by state, and where the ball goes with a force at home. The loader's mend (751a ruling 2) rides with its build.
   5. DESIGN.md's errors line stays as it is until the errors' count is read at the switch-on.
+
+### 757. Step 7b2g13: the ruler for the bat's goal T, from MLB alone (measuring only; no lever, no fit, no cause, NO VERDICT). **The planned rule ("k rows past two errors, none past four") works for A, B, E and F (k 5, 3, 3, 4) but no k makes it work for C and D: a right model breaks "none past four" there 13 or 14 times in 100, and all six groups at once pass 75 of 100 at best. MLB's 2026 passes every group; 2024 fails C and D, 2025 fails C, D and E. A looser form I chose afterwards (none past six) reaches 9 in 10, and 2025 still fails D. Today's game fails every group by any of them** (Jan 2, 2027; `claude/r24-07b2g13`; nothing in `js/`, `tools/tests` or `r24arch/`; seasons 631 to 634, spent)
+
+*Proof: 25.4, 38.1, 36.5 of 100; fair 43.4 to 53.6; fouls 25 up 31.3 to 20.1; the turn inside cells .826; 644,860 balls: all came back. `plan.md` was pushed before any count, parts 1 to 3 before anything of ours was read. But the papers the brief had me read print some of our rows beside MLB's, so I knew roughly where today's game stood.*
+
+🚩 **For you to rule on**
+1. **The form of the rule.** As planned it can't be had for C and D. Two forms reach 9 in 10 for all groups at once (last table of part 1); both were chosen after the simulation ran.
+2. **Is one MLB year allowed to fail?** 2025's exit speed stands apart from 2024 and 2026 by up to 8 errors. I widened nothing.
+3. **"The hitter's own mean" is by season here** (755 pooled the three). Ours is by season, and a year can only be tested alone that way. Inside cells MLB's spread of d is then 3.95 mph. The proof rows use 755's way.
+
+#### The pass rule in one paragraph
+129 rows in six groups. A miss is (model less MLB) over both errors together. In each group no more than k rows may be past two errors and none past four; k is the smallest number a right model passes 9 times in 10. A right model is simulated as four seasons drawn from MLB's own games (whole games, so the rows' ties stay) against MLB's judged games with the years' own drift, and the errors are worked out afresh each time, as the rule would do it.
+
+| Group (rows) | k | A right model passes, of 100 | 2024, rows past two (largest) | 2025 | 2026 |
+|---|---|---|---|---|---|
+| A, the trade (36) | 5 | 90.4 | 3 | 5 | 4 |
+| B, the scatter (18) | 3 | 92.6 | 3 | 0 | 1 |
+| C, the foul's make-up (17) | **none** | 86.7 at most | 6 (4.8) **fails** | 7 (5.0) **fails** | 1 |
+| D, how hard (36) | **none** | 86.2 at most | 4 (4.1) **fails** | 16 (8.1) **fails** | 2 |
+| E, in the air (13) | 3 | 93.2 | 1 | 4 (4.5) **fails** | 1 |
+| F, the bat's speed (9) | 4 | 92.4 | 2 | 0 | 1 |
+| All at once | | 70.0; 75.1 at most, however far k is raised | fails | fails | passes |
+
+- **Why C and D can't have it:** the years' spread sets the error in 44 of their 53 rows (16 of 17, 28 of 36), a spread of three years is a shaky number, and when it comes out small by luck an ordinary gap looks like five errors. If the true errors were known, a right model would pass C with k 2 and D with k 4. About half of the years' movement in C and D is one common shift.
+- **The failing rows.** 2024: fouls' speed under 25 degrees, low (the largest: median of -20 to 25, 79.6 for 80.0 and 80.1); D's 90th at -4. 2025: nearly every speed high (the 90th at d = 0 101.7 for 100.9 and 100.8; fouls 50 up, median 76.3 for 75.9 twice) and hard air balls at 25 to 32 (2.46 a game for 2.26 and 2.29).
+- **How each year was tested:** against the other two, with its own sampling error and the other two's spread. With the spread of all three years in the error, no year can ever be past 1.42 errors, so that test would pass anything. With sampling errors alone it is harsher: 2024 passes A and E, 2025 B and F, 2026 B and E.
+- **These failures aren't rare:** a made-up year of MLB's own kind passes C or D only about 6 times in 10 by this test.
+- **Can it catch a wrong model?** One with half MLB's slope by swing speed passes A, B and D 0 times in 100.
+
+**Chosen after the simulation ran** (`out/after.txt`):
+
+| Form | k: A, B, C, D, E, F | All at once | MLB years failing |
+|---|---|---|---|
+| None past five, rows as planned | 9, 7, 12, 15, 7, 8 | 87.0, not reached | 2025 in C, D |
+| **None past six, rows as planned** | 8, 6, 9, 13, 5, 6 | 90.1 | 2025 in D |
+| **None past six, the common shift of C and of D taken out as a row of its own** | 7, 5, 8, 9, 5, 6 | 90.2 | 2025 in D |
+| None past eight, shift taken out | 7, 5, 8, 8, 4, 5 | 90.9 | none |
+
+*Mine, if you want one: the third. It asks most of D's shape (9 rows of 37, not 13 of 36) and costs nothing in the pass rate. The last one passes every year, but picking it for that would be widening to fit.*
+
+#### Inputs and judged rows
+*Input* = a fitted line or level on the even games of 2024 and 2025. *Judged* = a row's own value on 2026 and the odd games.
+
+| Group | Input (error) | Judged |
+|---|---|---|
+| A | fair +.906 (.043) a mph, 48.6 (.20) at d = 0; fouls 25 up -.975 (.038), 25.2 (.32) | 18 steps, 18 by kind |
+| B | SD -.562 (.035), 32.1 (.10); middle half -.734 (.072), 43.9 (.19) | 18 steps |
+| C | squared up 24.7 (.61); median foul speed by launch class 71.2, 79.8, 75.5, 76.1 | all 17 |
+| D | 25th +.727 (.021), 73.4; 50th +.989 (.029), 82.5; 75th +1.006 (.019), 93.7; 90th +.863 (.016), 100.8 | 36 steps |
+| E | none | all 13 |
+| F | SD 3.98 (.05); .224 (.002) mph an inch; 1.32 (.01) mph for 10 degrees | all 9 |
+
+**F's judged rows, and C's squared-up share and medians, repeat their inputs on other games: they test a constant, not a form.** Inputs and judged rows agree: 3 of 129 past two errors, largest 2.5.
+
+#### Part 1. MLB's rows
+Cells are held at all nine steps (the pitch's height comes out 2.34 to 2.40 ft; as played it runs 2.61 to 2.24). Thin cells borrow from wider ones: 5 of 100 of the mix at d = 0, 54 at +8 and 63 at -8, so the two end steps are held more loosely. The middle half at -8 reads about 1 degree lower in a small sample than in a large one.
+
+| A: fair of 100 touched | -8 | -6 | -4 | -2 | +0 | +2 | +4 | +6 | +8 |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 47.6 | 43.7 | 43.3 | 44.3 | 47.4 | 50.5 | 53.0 | 55.1 | 56.9 |
+| 2024 | 48.5 | 45.3 | 43.3 | 44.1 | 47.5 | 50.2 | 52.8 | 54.8 | 57.0 |
+| 2025 | 49.3 | 42.5 | 43.9 | 44.4 | 47.6 | 50.8 | 53.3 | 55.4 | 57.0 |
+| 2026 | 45.4 | 43.2 | 42.9 | 44.4 | 47.3 | 50.4 | 52.7 | 54.7 | 56.3 |
+| even | 48.0 | 43.8 | 43.4 | 44.4 | 47.4 | 50.5 | 53.2 | 55.5 | 57.2 |
+| odd | 46.9 | 43.5 | 43.4 | 44.2 | 47.6 | 50.4 | 52.7 | 54.8 | 56.5 |
+| **judged** (error) | 46.6 (1.20) | 43.2 (0.83) | 43.2 (0.34) | 44.2 (0.22) | 47.5 (0.18) | 50.4 (0.20) | 52.8 (0.27) | 55.0 (0.48) | 56.8 (0.74) |
+
+| A: fouls 25 up of 100 | -8 | -6 | -4 | -2 | +0 | +2 | +4 | +6 | +8 |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 28.2 | 31.1 | 30.9 | 29.5 | 26.3 | 22.6 | 20.1 | 19.5 | 21.7 |
+| 2024 | 27.3 | 29.9 | 31.0 | 29.4 | 26.4 | 22.5 | 20.1 | 19.7 | 22.3 |
+| 2025 | 28.1 | 31.8 | 30.3 | 29.1 | 25.6 | 22.2 | 19.5 | 19.4 | 20.8 |
+| 2026 | 29.2 | 31.5 | 31.3 | 29.9 | 26.7 | 23.2 | 20.7 | 19.6 | 22.5 |
+| even | 27.5 | 31.2 | 30.5 | 29.6 | 26.4 | 22.6 | 19.5 | 19.2 | 21.3 |
+| odd | 29.0 | 30.9 | 31.2 | 29.4 | 26.1 | 22.5 | 20.7 | 19.8 | 22.1 |
+| **judged** (error) | 28.8 (0.61) | 31.1 (0.59) | 31.2 (0.29) | 29.6 (0.23) | 26.3 (0.33) | 22.7 (0.29) | 20.6 (0.35) | 19.7 (0.44) | 21.6 (0.73) |
+
+Fouls 25 up, judged, with the unread ones shared out like the read (way 2): 31.5 33.6 34.3 33.2 30.2 26.9 25.0 23.7 24.4
+
+| A by kind, of 100 touched | all | 2024, 2025, 2026 | even, odd | **judged** (error) |
+|---|---|---|---|---|
+| fair, fastballs -4 | 41.1 | 40.6, 42.5, 40.7 | 41.4, 41.1 | 40.9 (0.61) |
+| fair, fastballs +0 | 44.6 | 44.5, 45.0, 44.3 | 44.4, 44.7 | 44.6 (0.24) |
+| fair, fastballs +4 | 49.6 | 49.4, 49.8, 49.2 | 49.6, 49.5 | 49.4 (0.37) |
+| fair, breaking -4 | 45.8 | 46.3, 45.2, 45.8 | 46.1, 45.5 | 45.6 (0.57) |
+| fair, breaking +0 | 50.7 | 50.7, 50.9, 50.6 | 50.6, 51.0 | 50.9 (0.34) |
+| fair, breaking +4 | 57.0 | 56.7, 57.8, 56.2 | 57.3, 56.6 | 56.6 (0.47) |
+| fair, off-speed -4 | 48.3 | 49.6, 47.7, 47.1 | 46.9, 49.7 | 48.6 (0.83) |
+| fair, off-speed +0 | 53.8 | 54.2, 53.2, 54.3 | 54.0, 53.7 | 53.8 (0.50) |
+| fair, off-speed +4 | 60.4 | 60.1, 59.6, 61.2 | 61.1, 59.7 | 60.4 (0.60) |
+| foul 25 up, fastballs -4 | 37.9 | 38.6, 36.9, 37.7 | 37.5, 38.2 | 38.1 (0.49) |
+| foul 25 up, fastballs +0 | 32.9 | 33.0, 32.2, 33.2 | 33.1, 32.6 | 32.8 (0.30) |
+| foul 25 up, fastballs +4 | 25.2 | 25.0, 24.7, 25.7 | 24.5, 25.7 | 25.6 (0.35) |
+| foul 25 up, breaking -4 | 21.4 | 21.3, 20.4, 22.8 | 20.8, 21.9 | 21.9 (0.70) |
+| foul 25 up, breaking +0 | 17.7 | 17.9, 16.8, 18.2 | 17.6, 17.7 | 17.7 (0.44) |
+| foul 25 up, breaking +4 | 13.5 | 13.9, 12.7, 13.9 | 13.0, 13.9 | 14.0 (0.40) |
+| foul 25 up, off-speed -4 | 18.4 | 16.4, 20.1, 19.0 | 18.6, 18.1 | 18.4 (1.11) |
+| foul 25 up, off-speed +0 | 14.0 | 13.2, 13.7, 14.8 | 13.8, 14.1 | 14.2 (0.47) |
+| foul 25 up, off-speed +4 | 10.9 | 10.7, 9.8, 12.0 | 10.0, 11.7 | 11.6 (0.64) |
+
+| B: turn SD inside cells | -8 | -6 | -4 | -2 | +0 | +2 | +4 | +6 | +8 |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 35.7 | 36.1 | 35.5 | 33.6 | 31.7 | 29.9 | 29.3 | 29.5 | 30.8 |
+| 2024 | 34.4 | 35.6 | 35.9 | 33.8 | 31.9 | 30.2 | 29.5 | 29.6 | 30.5 |
+| 2025 | 36.5 | 36.4 | 35.6 | 33.7 | 31.7 | 29.7 | 29.1 | 29.2 | 30.7 |
+| 2026 | 36.0 | 35.9 | 35.1 | 33.3 | 31.3 | 29.8 | 29.2 | 29.9 | 31.2 |
+| even | 35.8 | 36.4 | 35.4 | 33.6 | 31.6 | 29.9 | 29.3 | 29.7 | 30.8 |
+| odd | 36.0 | 35.7 | 35.5 | 33.6 | 31.8 | 30.0 | 29.3 | 29.3 | 30.9 |
+| **judged** (error) | 36.0 (0.65) | 35.7 (0.26) | 35.5 (0.20) | 33.6 (0.15) | 31.6 (0.19) | 29.9 (0.15) | 29.3 (0.12) | 29.5 (0.19) | 30.8 (0.33) |
+
+| B: middle half | -8 | -6 | -4 | -2 | +0 | +2 | +4 | +6 | +8 |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 50.5 | 49.8 | 49.2 | 46.6 | 43.2 | 40.9 | 40.2 | 41.1 | 44.4 |
+| 2024 | 47.9 | 47.7 | 49.3 | 46.3 | 43.8 | 41.6 | 40.2 | 41.1 | 43.0 |
+| 2025 | 51.1 | 50.1 | 49.1 | 46.9 | 43.2 | 40.4 | 40.1 | 40.1 | 43.4 |
+| 2026 | 50.2 | 48.1 | 49.0 | 45.5 | 42.5 | 40.7 | 40.3 | 40.8 | 44.3 |
+| even | 49.9 | 50.0 | 48.6 | 46.3 | 43.1 | 40.7 | 39.5 | 41.2 | 43.5 |
+| odd | 50.0 | 48.9 | 49.1 | 46.5 | 43.3 | 41.2 | 40.4 | 40.3 | 43.8 |
+| **judged** (error) | 49.8 (1.06) | 48.9 (0.73) | 49.1 (0.46) | 46.4 (0.39) | 43.2 (0.36) | 40.9 (0.37) | 40.2 (0.28) | 40.7 (0.53) | 44.6 (0.90) |
+
+| C | all | 2024, 2025, 2026 | even, odd | **judged** (error) |
+|---|---|---|---|---|
+| squared up of 100 fouls | 24.3 | 24.3, 25.2, 23.5 | 24.3, 24.3 | 24.1 (0.50) |
+| foul speed under -20, 25th | 61.8 | 61.5, 61.7, 62.1 | 61.8, 61.7 | 61.8 (0.18) |
+| foul speed under -20, 50th | 71.3 | 70.8, 71.6, 71.4 | 71.2, 71.3 | 71.3 (0.24) |
+| foul speed under -20, 75th | 81.3 | 80.3, 82.0, 81.5 | 81.4, 81.1 | 81.2 (0.50) |
+| foul speed under -20, 90th | 90.5 | 89.3, 91.5, 90.6 | 90.5, 90.5 | 90.5 (0.64) |
+| foul speed -20 to 25, 25th | 74.2 | 74.0, 74.2, 74.4 | 74.2, 74.3 | 74.3 (0.12) |
+| foul speed -20 to 25, 50th | 79.9 | 79.6, 80.0, 80.1 | 79.9, 79.9 | 79.9 (0.15) |
+| foul speed -20 to 25, 75th | 91.2 | 90.7, 91.5, 91.3 | 91.2, 91.1 | 91.2 (0.24) |
+| foul speed -20 to 25, 90th | 100.0 | 99.6, 100.2, 100.0 | 99.9, 100.0 | 100.0 (0.18) |
+| foul speed 25 to 50, 25th | 70.4 | 70.5, 70.5, 70.4 | 70.5, 70.4 | 70.5 (0.05) |
+| foul speed 25 to 50, 50th | 75.5 | 75.4, 75.6, 75.4 | 75.4, 75.5 | 75.5 (0.07) |
+| foul speed 25 to 50, 75th | 81.9 | 81.8, 82.4, 81.6 | 81.9, 81.9 | 81.8 (0.24) |
+| foul speed 25 to 50, 90th | 90.6 | 90.4, 91.0, 90.3 | 90.6, 90.5 | 90.5 (0.22) |
+| foul speed 50 up, 25th | 70.7 | 70.6, 70.9, 70.6 | 70.6, 70.8 | 70.7 (0.10) |
+| foul speed 50 up, 50th | 76.1 | 75.9, 76.3, 75.9 | 76.0, 76.1 | 76.1 (0.13) |
+| foul speed 50 up, 75th | 81.1 | 80.9, 81.3, 80.9 | 81.1, 81.1 | 81.0 (0.13) |
+| foul speed 50 up, 90th | 85.8 | 85.6, 86.1, 85.7 | 85.9, 85.8 | 85.8 (0.15) |
+
+| D: exit speed, 25th | -8 | -6 | -4 | -2 | +0 | +2 | +4 | +6 | +8 |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 67.8 | 68.9 | 70.3 | 71.8 | 73.3 | 75.0 | 76.4 | 77.8 | 78.2 |
+| 2024 | 68.4 | 68.9 | 70.3 | 71.6 | 73.1 | 74.7 | 76.2 | 77.5 | 78.2 |
+| 2025 | 67.5 | 69.1 | 70.1 | 72.0 | 73.4 | 75.1 | 76.7 | 78.0 | 78.7 |
+| 2026 | 67.6 | 68.6 | 70.3 | 71.7 | 73.3 | 75.1 | 76.3 | 77.9 | 77.8 |
+| even | 67.7 | 68.9 | 70.2 | 71.8 | 73.3 | 75.0 | 76.6 | 77.7 | 78.2 |
+| odd | 67.9 | 68.9 | 70.4 | 71.7 | 73.2 | 75.0 | 76.2 | 78.0 | 78.1 |
+| **judged** (error) | 67.7 (0.28) | 68.9 (0.18) | 70.3 (0.13) | 71.7 (0.12) | 73.3 (0.09) | 75.0 (0.13) | 76.3 (0.15) | 78.0 (0.16) | 78.1 (0.31) |
+
+| D: exit speed, 50th | -8 | -6 | -4 | -2 | +0 | +2 | +4 | +6 | +8 |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 76.4 | 77.4 | 78.3 | 79.7 | 81.9 | 84.6 | 86.9 | 88.4 | 88.8 |
+| 2024 | 77.0 | 77.6 | 78.2 | 79.4 | 81.6 | 84.1 | 86.5 | 88.0 | 88.7 |
+| 2025 | 76.6 | 77.5 | 78.4 | 80.0 | 82.2 | 85.1 | 87.4 | 88.9 | 89.4 |
+| 2026 | 76.0 | 77.1 | 78.3 | 79.5 | 81.8 | 84.5 | 86.7 | 87.9 | 88.1 |
+| even | 76.2 | 77.3 | 78.2 | 79.7 | 81.9 | 84.5 | 87.2 | 88.7 | 89.1 |
+| odd | 76.6 | 77.5 | 78.5 | 79.6 | 81.9 | 84.6 | 86.6 | 88.2 | 88.5 |
+| **judged** (error) | 76.5 (0.29) | 77.4 (0.15) | 78.3 (0.10) | 79.6 (0.19) | 81.9 (0.18) | 84.6 (0.29) | 86.7 (0.27) | 88.2 (0.32) | 88.6 (0.38) |
+
+| D: exit speed, 75th | -8 | -6 | -4 | -2 | +0 | +2 | +4 | +6 | +8 |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 86.4 | 86.8 | 88.9 | 91.3 | 93.9 | 96.3 | 97.9 | 99.1 | 99.0 |
+| 2024 | 87.0 | 87.1 | 88.4 | 90.7 | 93.7 | 95.9 | 97.8 | 98.8 | 98.8 |
+| 2025 | 87.1 | 87.3 | 89.1 | 91.8 | 94.5 | 96.9 | 98.4 | 99.6 | 99.3 |
+| 2026 | 85.4 | 86.2 | 89.1 | 91.3 | 93.7 | 96.1 | 97.3 | 98.7 | 98.9 |
+| even | 86.5 | 86.8 | 88.9 | 91.2 | 93.9 | 96.3 | 97.9 | 99.3 | 99.2 |
+| odd | 86.5 | 86.9 | 88.9 | 91.3 | 94.0 | 96.4 | 97.8 | 98.9 | 98.8 |
+| **judged** (error) | 86.2 (0.55) | 86.7 (0.34) | 88.9 (0.23) | 91.3 (0.32) | 93.9 (0.27) | 96.3 (0.31) | 97.7 (0.32) | 98.8 (0.28) | 99.0 (0.26) |
+
+| D: exit speed, 90th | -8 | -6 | -4 | -2 | +0 | +2 | +4 | +6 | +8 |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 93.8 | 94.9 | 96.9 | 99.0 | 101.1 | 102.9 | 104.3 | 105.2 | 105.3 |
+| 2024 | 94.4 | 95.0 | 96.3 | 98.5 | 100.9 | 102.6 | 104.2 | 104.9 | 105.0 |
+| 2025 | 94.4 | 95.0 | 97.4 | 99.7 | 101.7 | 103.4 | 104.7 | 105.8 | 105.8 |
+| 2026 | 93.1 | 94.7 | 97.1 | 98.9 | 100.8 | 102.7 | 103.8 | 105.0 | 105.2 |
+| even | 93.5 | 95.0 | 96.8 | 99.1 | 101.1 | 102.9 | 104.2 | 105.4 | 105.1 |
+| odd | 94.2 | 94.8 | 97.1 | 99.0 | 101.2 | 103.0 | 104.3 | 105.1 | 105.5 |
+| **judged** (error) | 93.8 (0.43) | 94.8 (0.27) | 97.1 (0.33) | 98.9 (0.35) | 101.0 (0.28) | 102.9 (0.25) | 104.2 (0.26) | 105.1 (0.28) | 105.4 (0.24) |
+
+| E | all | 2024, 2025, 2026 | even, odd | **judged** (error) |
+|---|---|---|---|---|
+| fair 95 up a game, 25 to 32 | 2.34 | 2.26, 2.46, 2.29 | 2.34, 2.33 | 2.34 (0.06) |
+| fair 95 up a game, 32 to 40 | 1.66 | 1.63, 1.71, 1.64 | 1.65, 1.67 | 1.66 (0.02) |
+| fair 95 up a game, 40 to 50 | 0.90 | 0.87, 0.94, 0.88 | 0.90, 0.90 | 0.89 (0.02) |
+| fair 95 up a game, 50 up | 0.54 | 0.51, 0.56, 0.53 | 0.54, 0.53 | 0.54 (0.02) |
+
+| E | all | 2024, 2025, 2026 | even, odd | **judged** (error) |
+|---|---|---|---|---|
+| fair launch of 100, under -20 | 10.6 | 10.9, 10.6, 10.4 | 10.6, 10.7 | 10.6 (0.13) |
+| fair launch of 100, -20 to 0 | 18.8 | 18.9, 18.9, 18.8 | 18.8, 18.9 | 18.9 (0.09) |
+| fair launch of 100, 0 to 10 | 14.0 | 13.9, 14.0, 13.9 | 14.0, 13.9 | 13.9 (0.07) |
+| fair launch of 100, 10 to 18 | 11.9 | 11.8, 12.0, 11.9 | 11.9, 11.9 | 11.9 (0.07) |
+| fair launch of 100, 18 to 25 | 10.2 | 10.4, 10.2, 10.1 | 10.2, 10.3 | 10.2 (0.07) |
+| fair launch of 100, 25 to 32 | 9.3 | 9.2, 9.4, 9.3 | 9.3, 9.3 | 9.3 (0.06) |
+| fair launch of 100, 32 to 40 | 8.1 | 8.1, 8.2, 8.1 | 8.2, 8.1 | 8.1 (0.06) |
+| fair launch of 100, 40 to 50 | 6.5 | 6.6, 6.3, 6.7 | 6.5, 6.5 | 6.6 (0.10) |
+| fair launch of 100, 50 up | 10.5 | 10.3, 10.4, 10.7 | 10.6, 10.4 | 10.5 (0.12) |
+
+| F | all | 2024, 2025, 2026 | even, odd | **judged** (error) |
+|---|---|---|---|---|
+| d in cells, SD | 3.95 | 4.02, 3.95, 3.88 | 3.95, 3.95 | 3.94 (0.04) |
+| d in cells, 10th | -4.78 | -4.86, -4.79, -4.70 | -4.78, -4.78 | -4.76 (0.04) |
+| d in cells, 50th | 0.23 | 0.22, 0.22, 0.23 | 0.22, 0.22 | 0.23 (0.00) |
+| d in cells, 90th | 4.50 | 4.58, 4.51, 4.42 | 4.50, 4.51 | 4.48 (0.05) |
+| mph an inch | 0.22 | 0.22, 0.22, 0.22 | 0.22, 0.22 | 0.22 (0.00) |
+| mph an inch, inside | 0.30 | 0.30, 0.30, 0.30 | 0.30, 0.30 | 0.30 (0.00) |
+| mph an inch, fast 93 up | 0.29 | 0.30, 0.29, 0.29 | 0.29, 0.29 | 0.29 (0.00) |
+| d and direction, correlation | 0.39 | 0.38, 0.39, 0.40 | 0.39, 0.39 | 0.39 (0.01) |
+| d and direction, mph for 10 deg | 1.32 | 1.30, 1.32, 1.33 | 1.32, 1.31 | 1.32 (0.01) |
+
+*Read, never gated: misses of 100 swings a mph.* Fastballs +.90 (depth under 18 inches +3.44, 18 to 24 +3.30, 24 to 30 +2.27, 30 to 36 +1.29, 36 to 42 +.41, past 42 -.19); breaking -.38 (+1.87, +1.64, +.99, +.27, -.16, -1.09); off-speed +.38 (+1.92, +.81, +.72, +.67, +.67, -.24).
+
+#### Part 4. Today's game by the ruler (a read; nothing here is a verdict)
+Ours has no unread fouls, so a row is measured to the nearer of MLB's two ways.
+
+| Group | Past two, as recorded | Past four | Largest | Past two and four with 1.0 mph of noise added | |
+|---|---|---|---|---|---|
+| A (36) | 29 | 23 | 16 | 31, 24 | fails |
+| B (18) | 14 | 13 | 15 | 15, 13 | fails |
+| C (17) | 16 | 16 | 95 | 16, 16 | fails |
+| D (36) | 35 | 32 | 44 | 35, 32 | fails |
+| E (13) | 10 | 10 | 21 | 10, 10 | fails |
+| F (9) | 9 | 9 | 35 | 9, 9 | fails |
+
+- It fails all six by both of the later forms too, and the added noise changes no group.
+- **A:** fair balls flat by step (48.5 to 49.1) for MLB's 43.2 to 56.8. **B:** the SD 32.0 at -4 and 31.3 at +4 for 35.5 and 29.3.
+- **C:** squared up 45.6 of 100 fouls for 24.1; fouls launched 25 to 50, median 85.5 mph for 75.5.
+- **D:** the median 84.1 at -4, 88.5 at 0, 91.9 at +4 for 78.3, 81.9, 86.7.
+- **E:** hard fair balls a game 2.37, 2.00, 1.48, .76 for 2.34, 1.66, .89, .54; 7 of the 9 launch classes past two, the largest 7.8 of 100 at 40 to 50 degrees for 6.6.
+- **F:** SD 4.51 for 3.94; .202 mph an inch for .224, inside pitches .217 for .299; correlation with direction .26 for .39.
+
+#### What cancels
+- At d = 0 our turn's spread is MLB's (31.6, 31.6): the misses are at the two ends with opposite signs, so a pooled spread looks right. Fouls 25 up are the same: inside MLB's two ways at 0, too few at -4, too many at +4.
+- Fouls 25 up have a wide allowance: counting the unread ones moves MLB's row by 3 to 5 of 100. A model could pass part of A by standing between the two ways.
+
+#### Told and got
+- **Architect's:** (1) every year passes every group: *wrong* (2024 and 2025 fail). (2) Today's game fails A, B, D: *right*; passes E's launch shape, and F at the edge: *wrong*, both fail. (3) Under 9 in 10 for all groups at once: *right*; that one more in the two largest groups mends it: *wrong*, no k does.
+- **Mine:** (1) the k's: A, B, E within one; *wrong* on F (4 for 2) and on C and D (none). (2) 60 to 80 at once: *right* as a number (70.0), *wrong* that raising k mends it. (3) Years pass A and B: *right*; E, and "not past four" in C and D: *wrong*. (4) The years set over half of C, D, E: *right*; under a third of A and B: *wrong* (19 of 36, 11 of 18). (5) Inputs agree with judged: *right*. (6) The SD falls to +4 and no further: *right*. (7) Half a slope is caught: *right*.
+
+#### Not verified
+- **Nobody else has checked this**, and the whole chain ran once on MLB's files. The machinery gave back known answers on made-up balls, and resampling by weights equals repeating the balls.
+- The drift of MLB's years is read from three years; a fourth could move the k's of C and D most.
+- The simulated model's rows are tied as MLB's are; ours may be tied otherwise. The k's are for four seasons.
+- The 1.0 mph of tracker noise is the brief's assumption. B's hardest bound for unread fouls wasn't remade (755a: 1.03).
+- To remake it: `tools/lib/audit/r24-07b2g13/HANDOFF.md`. Every row: `out/rows.txt`; with today's game: `out/ours.txt`.

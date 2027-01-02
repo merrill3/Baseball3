@@ -1,0 +1,70 @@
+rows a group {'A': np.int64(36), 'B': np.int64(18), 'C': np.int64(17), 'D': np.int64(36), 'E': np.int64(13), 'F': np.int64(9)} | error set by the years, rows of a group A 19 B 11 C 16 D 28 E 9 F 6 | largest correlation inside JUDGED draws, pairs past .5: 65 of 8256
+
+INPUTS (even games of 2024 and 2025): slope a mph and level at d = 0, error; JUDGED's line beside, to read only
+  A fair of 100        +0.906 (0.043) at 48.57 (0.20) | +0.989 (0.032) at 48.19 (0.16)
+  A fouls 25 up        -0.975 (0.038) at 25.18 (0.32) | -0.981 (0.029) at 25.77 (0.26)
+  B turn SD            -0.562 (0.035) at 32.10 (0.10) | -0.569 (0.028) at 32.01 (0.08)
+  B turn middle half   -0.734 (0.072) at 43.92 (0.19) | -0.757 (0.059) at 44.03 (0.13)
+  D speed 25th         +0.727 (0.021) at 73.37 (0.09) | +0.733 (0.017) at 73.33 (0.08)
+  D speed 50th         +0.989 (0.029) at 82.50 (0.23) | +0.938 (0.024) at 82.36 (0.19)
+  D speed 75th         +1.006 (0.019) at 93.73 (0.31) | +0.990 (0.013) at 93.54 (0.26)
+  D speed 90th         +0.863 (0.016) at 100.81 (0.31) | +0.838 (0.012) at 100.68 (0.25)
+  C squared up of 100 fouls, all     input 24.746 (0.613) | judged 24.094 (0.501)
+  C foul speed under -20, 50th       input 71.200 (0.294) | judged 71.300 (0.240)
+  C foul speed -20 to 25, 50th       input 79.800 (0.187) | judged 79.900 (0.153)
+  C foul speed 25 to 50, 50th        input 75.500 (0.082) | judged 75.500 (0.067)
+  C foul speed 50 up, 50th           input 76.100 (0.163) | judged 76.100 (0.133)
+  F d in cells, SD                   input 3.980 (0.050) | judged 3.937 (0.041)
+  F mph an inch, all                 input 0.224 (0.002) | judged 0.224 (0.001)
+  F d and direction, mph for 10 deg  input 1.316 (0.010) | judged 1.321 (0.007)
+INPUT against JUDGED, rows past two errors: A 3 B 0 C 0 D 0 E 0 F 0 largest 2.5
+
+A RIGHT MODEL: rows past two of 100: 8.6, past three 2.15, past four 0.654 (errors known: 4.5, 0.26, 0.005)
+pass of 100 by k, none past four  | columns A B C D E F
+  k= 0  22.5  42.3  37.3  23.1  44.4  63.5 | errors known  30.9  52.1  71.7  44.7  61.6  77.8
+  k= 1  45.9  70.3  55.3  42.5  72.9  77.6 | errors known  58.5  79.4  85.2  70.0  86.7  91.2
+  k= 2  65.1  85.5  66.0  56.1  87.2  83.8 | errors known  77.2  92.2  90.1  81.7  95.5  95.3
+  k= 3  77.7  92.6  73.1  64.8  93.2  88.6 | errors known  87.4  97.0  93.1  87.6  98.4  97.3
+  k= 4  85.8  95.8  77.8  70.9  95.4  92.4 | errors known  92.9  98.8  95.0  91.0  99.5  99.0
+  k= 5  90.4  96.9  81.1  75.2  96.1  93.4 | errors known  95.9  99.5  96.4  92.8  99.8  99.7
+  k= 6  93.3  97.3  83.3  78.2  96.3  93.5 | errors known  97.4  99.8  97.4  94.4  99.9  99.9
+  k= 7  94.9  97.4  84.7  80.4  96.3  93.5 | errors known  98.5  99.9  98.2  95.5  99.9  99.9
+  k= 8  95.8  97.4  85.6  81.9  96.3  93.5 | errors known  99.1  99.9  99.0  96.3  99.9  99.9
+  k= 9  96.4  97.5  86.1  83.1  96.3  93.5 | errors known  99.4  99.9  99.3  96.9  99.9  99.9
+  k=10  96.6  97.5  86.4  84.1  96.3  93.5 | errors known  99.6  99.9  99.6  97.4  99.9  99.9
+  the cap of four alone  96.8  97.5  86.7  86.2  96.3  93.5 | a cap of three alone  79.7  86.9  70.3  66.7  84.3  86.3
+K, 9 in 10 a group: {'A': 5, 'B': 3, 'C': 17, 'D': 36, 'E': 3, 'F': 4}  90.4  92.6  86.7  86.2  93.2  92.4 | all groups at once 70.0 (errors known 92.2)
+   raised A [6, 3, 17, 36, 3, 4] all groups 71.2
+   raised D [6, 3, 17, 37, 3, 4] all groups 71.2
+   raised B [6, 4, 17, 37, 3, 4] all groups 72.3
+   raised C [6, 4, 18, 37, 3, 4] all groups 72.3
+   raised E [6, 4, 18, 37, 4, 4] all groups 72.9
+   raised F [6, 4, 18, 37, 4, 5] all groups 73.4
+   raised A [7, 4, 18, 37, 4, 5] all groups 74.0
+   raised D [7, 4, 18, 38, 4, 5] all groups 74.0
+   raised B [7, 5, 18, 38, 4, 5] all groups 74.3
+   raised C [7, 5, 19, 38, 4, 5] all groups 74.3
+   raised E [7, 5, 19, 38, 5, 5] all groups 74.4
+   raised F [7, 5, 19, 38, 5, 6] all groups 74.5
+K for all groups at once (if under 90 after two rounds of raises: NO k reaches it; what is left is the cap of four): {'A': 7, 'B': 5, 'C': 19, 'D': 38, 'E': 5, 'F': 6}  94.9  96.9  86.7  86.2  96.1  93.5 | all at once 74.5 (errors known 97.8)
+  rows past two in a right model, mean A 2.2 B 1.1 C 2.3 D 3.6 E 1.0 F 0.9
+
+MLB'S YEARS, each against the other two, as the rule would
+   2024 A 3 past two; B 3 past two; C 6 past two, past four; D 4 past two, past four; E 1 past two; F 2 past two; passes K0: ABEF | K: ABEF | largest 4.8
+       past two: A fair, -6 +2.7; A foul 25 up, -6 -2.4; A foul 25 up, off-speed -4 -2.8; B turn SD, -8 -2.7; B turn SD, +2 +3.3; B turn middle half, +2 +2.9; C foul speed under -20, 50th -4.1; C foul speed under -20, 75th -3.4; C foul speed under -20, 90th -2.3; C foul speed -20 to 25, 50th -4.8; C foul speed -20 to 25, 75th -3.6; C foul speed -20 to 25, 90th -2.6; D speed 25th, +0 -2.4; D speed 25th, +2 -3.5; D speed 75th, -4 -2.7; D speed 90th, -4 -4.1; E fair launch of 100, under -20 +2.0; F d in cells, SD +2.0; F d and direction, correlation -2.8
+   2025 A 5 past two; B 0 past two; C 7 past two, past four; D 16 past two, past four; E 4 past two, past four; F 0 past two; passes K0: ABF | K: ABF | largest 8.1
+       past two: A foul 25 up, +0 -2.8; A fair, fastballs -4 +2.2; A foul 25 up, fastballs +0 -2.4; A foul 25 up, breaking +0 -2.9; A foul 25 up, breaking +4 -2.2; C foul speed 25 to 50, 50th +2.6; C foul speed 25 to 50, 75th +4.0; C foul speed 25 to 50, 90th +4.1; C foul speed 50 up, 25th +3.5; C foul speed 50 up, 50th +5.0; C foul speed 50 up, 75th +4.6; C foul speed 50 up, 90th +4.1; D speed 25th, -2 +2.6; D speed 25th, +4 +2.6; D speed 50th, -2 +3.4; D speed 50th, +0 +2.8; D speed 50th, +2 +2.3; D speed 50th, +4 +3.4; D speed 50th, +6 +2.5; D speed 75th, +0 +5.6; D speed 75th, +2 +5.3; D speed 75th, +6 +2.9; D speed 90th, -2 +2.9; D speed 90th, +0 +8.1; D speed 90th, +2 +7.1; D speed 90th, +4 +2.1; D speed 90th, +6 +4.4; D speed 90th, +8 +2.1; E fair 95 up a game, 25 to 32 +4.5; E fair 95 up a game, 32 to 40 +2.2; E fair 95 up a game, 40 to 50 +2.5; E fair launch of 100, 40 to 50 -2.7
+   2026 A 4 past two; B 1 past two; C 1 past two; D 2 past two; E 1 past two; F 1 past two; passes K0: ABCDEF | K: ABCDEF | largest 3.1
+       past two: A fair, -8 -2.9; A foul 25 up, +2 +2.8; A foul 25 up, breaking -4 +2.4; A foul 25 up, off-speed +0 +2.2; B turn SD, +0 -2.5; C foul speed under -20, 25th +2.6; D speed 75th, -8 -2.6; D speed 75th, -6 -2.4; E fair launch of 100, 50 up +3.1; F d in cells, 90th -2.0
+   a made year of the same kind passes, K0:  76.8  81.2  60.6  62.0  79.5  79.3 all 40.0 | K:  83.1  88.0  60.6  62.0  83.9  80.2 all 42.3
+
+MLB'S YEARS, each against the other two, sampling errors alone
+   2024 A 3 past two; B 5 past two; C 11 past two, past four; D 15 past two, past four; E 3 past two; F 4 past two, past four; passes K0: AE | K: ABE | largest 8.7
+       past two: A fair, -6 +2.7; A foul 25 up, -6 -2.4; A foul 25 up, off-speed -4 -2.8; B turn SD, -8 -2.7; B turn SD, +0 +3.0; B turn SD, +2 +3.3; B turn middle half, +0 +2.4; B turn middle half, +2 +2.9; C foul speed under -20, 25th -2.0; C foul speed under -20, 50th -4.6; C foul speed under -20, 75th -7.6; C foul speed under -20, 90th -8.6; C foul speed -20 to 25, 25th -2.9; C foul speed -20 to 25, 50th -4.8; C foul speed -20 to 25, 75th -3.6; C foul speed -20 to 25, 90th -3.1; C foul speed 50 up, 50th -2.5; C foul speed 50 up, 75th -2.5; C foul speed 50 up, 90th -2.9; D speed 25th, +0 -2.4; D speed 25th, +2 -3.5; D speed 50th, -2 -2.4; D speed 50th, +0 -2.7; D speed 50th, +2 -4.1; D speed 50th, +4 -2.6; D speed 75th, -4 -2.7; D speed 75th, -2 -4.3; D speed 75th, +0 -2.8; D speed 75th, +2 -4.3; D speed 90th, -4 -4.2; D speed 90th, -2 -5.5; D speed 90th, +0 -3.0; D speed 90th, +2 -4.2; D speed 90th, +6 -2.6; E fair 95 up a game, 25 to 32 -3.0; E fair 95 up a game, 50 up -2.1; E fair launch of 100, under -20 +3.0; F d in cells, SD +8.7; F d in cells, 10th -5.6; F d in cells, 90th +6.7; F d and direction, correlation -4.9
+   2025 A 11 past two; B 1 past two; C 13 past two, past four; D 19 past two, past four; E 5 past two, past four; F 0 past two; passes K0: BF | K: BF | largest 8.1
+       past two: A fair, -6 -2.0; A foul 25 up, +0 -3.4; A foul 25 up, +2 -2.3; A foul 25 up, +4 -2.3; A fair, fastballs -4 +2.2; A foul 25 up, fastballs +0 -2.4; A foul 25 up, breaking -4 -2.2; A foul 25 up, breaking +0 -2.9; A foul 25 up, breaking +4 -2.2; A foul 25 up, off-speed -4 +2.0; A foul 25 up, off-speed +4 -2.3; B turn middle half, +2 -2.2; C squared up of 100 fouls, all +7.5; C foul speed under -20, 50th +3.2; C foul speed under -20, 75th +5.8; C foul speed under -20, 90th +7.4; C foul speed -20 to 25, 75th +2.8; C foul speed -20 to 25, 90th +2.8; C foul speed 25 to 50, 50th +2.6; C foul speed 25 to 50, 75th +5.0; C foul speed 25 to 50, 90th +4.1; C foul speed 50 up, 25th +3.5; C foul speed 50 up, 50th +5.0; C foul speed 50 up, 75th +4.6; C foul speed 50 up, 90th +4.1; D speed 25th, -2 +2.6; D speed 25th, +4 +2.6; D speed 50th, -2 +3.4; D speed 50th, +0 +3.2; D speed 50th, +2 +4.7; D speed 50th, +4 +3.4; D speed 50th, +6 +2.5; D speed 75th, -2 +4.3; D speed 75th, +0 +5.6; D speed 75th, +2 +6.7; D speed 75th, +4 +5.1; D speed 75th, +6 +2.9; D speed 90th, -4 +2.8; D speed 90th, -2 +6.5; D speed 90th, +0 +8.1; D speed 90th, +2 +7.1; D speed 90th, +4 +6.4; D speed 90th, +6 +4.4; D speed 90th, +8 +2.1; E fair 95 up a game, 25 to 32 +4.5; E fair 95 up a game, 32 to 40 +2.2; E fair 95 up a game, 40 to 50 +2.5; E fair 95 up a game, 50 up +2.1; E fair launch of 100, 40 to 50 -3.2
+   2026 A 6 past two; B 2 past two; C 8 past two, past four; D 8 past two, past four; E 3 past two; F 4 past two, past four; passes K0: BE | K: ABE | largest 8.3
+       past two: A fair, -8 -2.9; A foul 25 up, +0 +2.8; A foul 25 up, +2 +2.8; A foul 25 up, breaking -4 +2.4; A foul 25 up, off-speed +0 +2.2; A foul 25 up, off-speed +4 +2.2; B turn SD, +0 -3.6; B turn middle half, +0 -2.6; C squared up of 100 fouls, all -7.7; C foul speed under -20, 25th +2.6; C foul speed -20 to 25, 25th +3.0; C foul speed -20 to 25, 50th +3.2; C foul speed 25 to 50, 75th -3.7; C foul speed 25 to 50, 90th -2.5; C foul speed 50 up, 50th -2.5; C foul speed 50 up, 75th -2.3; D speed 75th, -8 -2.6; D speed 75th, -6 -2.4; D speed 75th, +0 -2.8; D speed 75th, +2 -2.3; D speed 75th, +4 -5.3; D speed 90th, +0 -4.5; D speed 90th, +2 -3.0; D speed 90th, +4 -5.3; E fair launch of 100, under -20 -2.7; E fair launch of 100, 40 to 50 +2.6; E fair launch of 100, 50 up +3.1; F d in cells, SD -8.3; F d in cells, 10th +6.1; F d in cells, 90th -7.5; F d and direction, correlation +3.9
+   a made year of the same kind passes, K0:  54.5  59.7  21.9  30.5  55.0  39.8 all 12.6 | K:  66.3  73.9  21.9  30.5  65.2  40.7 all 13.9
+
+HALF THE SLOPE by step (A, B, D), passes of 100, K0:   0.0   0.0  86.7   0.0  93.2  92.4 | K:   0.0   0.0  86.7   0.0  96.1  93.5 | rows past two, mean A 25.8 B 13.2 C 2.3 D 31.5 E 1.0 F 0.9

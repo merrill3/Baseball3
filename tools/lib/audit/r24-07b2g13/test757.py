@@ -1,0 +1,8 @@
+# the machinery on made-up balls (no MLB, none of ours): known answers come back, resampling weights equal repeated balls.   python3 -I -B -W ignore test757.py
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from lib757 import *; import time
+r=np.random.default_rng(1); n=400000; u=r.integers(0,300,n); gm=np.sort(r.integers(0,2400,n)); dep=r.normal(30,7,n); z=r.normal(2.5,.6,n); d=r.normal(0,4,n)+.2*(dep-30)-1.5*(z-2.5)
+res=np.where(r.random(n)<.25,0,np.where(r.random(n)<.5+.02*d,2,1)); aa=r.normal(8,5,n); la=np.round(aa+r.normal(5,35-.8*d)); q=pd.DataFrame(dict(y=2024+gm//800,gm=gm,odd=gm%2,who=u,unit=u*2,mph=r.normal(90,5,n),ins=r.normal(0,.6,n),z=z,bs=70+d,dep=dep,aa=aa,ad=(dep-30)*1.5+r.normal(0,5,n),la=la,ev=np.round(r.normal(85+.5*d,12),1),st=r.integers(0,3,n),res=res,kind=r.integers(0,3,n))); q.loc[(res==1)&(r.random(n)<.12),['la','ev']]=np.nan
+M=own(q); M=setup(M,cuts(M)); h=build(M); S=Side(M,h).groups(); t0=time.time(); a=S.rows(np.ones(S.ng)); print('a pass %.1f s, rows %d of %d, nans %d'%(time.time()-t0,len(a),NR,np.isnan(a).sum()))
+print('fair by step (truth 50 + 2d)',a[:9].round(1)); print('turn SD (truth 35 - .8d, rounding aside)',a[36:45].round(1)); print('speed 50th (85 + .5d)',a[80:89].round(1)); print('F',a[-9:].round(3),'| truth: SD about 4.0 in cells, .2 mph an inch')
+m=np.zeros(S.ng); g=r.choice(S.ng,S.ng); m=np.bincount(g,minlength=S.ng); b=S.rows(m); x=M.iloc[np.repeat(np.arange(n),m[M.gm.values])].reset_index(drop=True); T=Side(x,h).groups(); T.ng=S.ng; c=T.rows((m>0).astype(float)); i=[j for j in range(NR) if G[j]!='E']; print('weights against repeated balls, largest gap',np.nanmax(np.abs(b-c)[i]))
+print('way 2 moves the fouls 25 up',(S.rows(np.ones(S.ng),2)-a)[9:18].round(1))

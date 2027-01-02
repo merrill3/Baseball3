@@ -1,0 +1,21 @@
+  fastballs  depth all: +0.90 | +0.91 +0.91 +0.89 | miss of 100 19.3
+  fastballs  depth -99 to 18: +3.44 | +3.55 +3.23 +3.58 | miss of 100 39.1
+  fastballs  depth 18 to 24: +3.30 | +3.24 +3.31 +3.37 | miss of 100 21.6
+  fastballs  depth 24 to 30: +2.27 | +2.25 +2.27 +2.29 | miss of 100 13.1
+  fastballs  depth 30 to 36: +1.29 | +1.12 +1.42 +1.33 | miss of 100 9.3
+  fastballs  depth 36 to 42: +0.41 | +0.43 +0.45 +0.37 | miss of 100 11.7
+  fastballs  depth 42 to 99: -0.19 | +0.24 -0.26 -0.46 | miss of 100 33.3
+  breaking   depth all: -0.38 | -0.24 -0.51 -0.38 | miss of 100 29.4
+  breaking   depth -99 to 18: +1.87 | +1.76 +2.00 +1.81 | miss of 100 36.1
+  breaking   depth 18 to 24: +1.64 | +1.70 +1.41 +1.89 | miss of 100 18.7
+  breaking   depth 24 to 30: +0.99 | +0.97 +0.96 +1.05 | miss of 100 12.5
+  breaking   depth 30 to 36: +0.27 | +0.38 +0.21 +0.22 | miss of 100 13.0
+  breaking   depth 36 to 42: -0.16 | +0.07 -0.25 -0.28 | miss of 100 21.3
+  breaking   depth 42 to 99: -1.09 | -0.99 -1.31 -0.95 | miss of 100 55.3
+  off-speed  depth all: +0.38 | +0.41 +0.32 +0.41 | miss of 100 31.8
+  off-speed  depth -99 to 18: +1.92 | +1.47 +1.19 +3.23 | miss of 100 22.8
+  off-speed  depth 18 to 24: +0.81 | +0.54 +0.65 +1.12 | miss of 100 14.4
+  off-speed  depth 24 to 30: +0.72 | +0.56 +0.73 +0.83 | miss of 100 12.1
+  off-speed  depth 30 to 36: +0.67 | +0.66 +0.80 +0.56 | miss of 100 15.1
+  off-speed  depth 36 to 42: +0.67 | +0.83 +0.59 +0.65 | miss of 100 25.7
+  off-speed  depth 42 to 99: -0.24 | -0.29 -0.41 -0.05 | miss of 100 60.3
