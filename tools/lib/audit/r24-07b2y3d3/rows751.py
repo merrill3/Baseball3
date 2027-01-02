@@ -1,0 +1,4 @@
+# 7b2y3d3 (751): 747's rows747b.py (the 75 with errors alike and own throws, the 30) against either null arm. J=joined3n swaps the two null arms, so its lines "against joined3" are then against joined3n.   SEEDS="631 632 633 634" X=y8 J=joined3|joined3n D=/root/w/r727 python3 -W ignore rows751.py gb|st   (after read751.py; one at a time)
+import os; HH=os.path.dirname(os.path.abspath(__file__)); g=HH+'/../r24-07b2y3d2/rows747b.py'; u=open(g).read(); a="__file__=f; exec("; assert u.count(a)==1
+if os.environ.get('J')=='joined3n': u=u.replace(a,"""t=t.replace("'joined3n'","'@'").replace("'joined3'","'joined3n'").replace("'@'","'joined3'"); t=t.replace("t=t.replace('joined2n','joined3n')","t=t.replace('joined2n','@').replace(\\"'joined2'\\",\\"'joined3n'\\").replace('@','joined3')"); """+a)
+__file__=g; exec(compile(u,g,'exec'))

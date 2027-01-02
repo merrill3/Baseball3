@@ -1,0 +1,27 @@
+unchanged (y8.json): loads
+  a kind nobody knows -> no kind throwIn under ERR.bases
+  an out state missing -> ERR.bases.wild: not two out states (under two out, two out)
+  a base state missing -> ERR.bases.fumble[1]: not eight base states
+  a base state null -> ERR.bases.catch[0][3]: no endings
+  an empty list -> ERR.bases.dropIn[1][7]: no endings
+  shares short by .00001 -> ERR.bases.wild[0][1]: the shares sum to 0.9999899999999999
+  a share below none -> ERR.bases.wild[0][0][0]: the share is 1.5
+  an ending four long -> ERR.bases.wild[0][1][0]: not [share, batter, from first, from second, from third]
+  the batter short of first -> ERR.bases.fumble[0][0][0]: the batter ends at 0
+  a runner going back -> ERR.bases.fumble[0][4][0]: the runner on base 3 goes back to 2
+  a runner passed -> ERR.bases.fumble[0][3][0]: the runner on base 2 ends at 2, passed by the player behind at 3
+  two men on one base -> ERR.bases.fumble[0][1][0]: two players end on base 2
+  a man where nobody was on -> ERR.bases.dropOut[1][1][0]: a runner from base 2, where nobody was
+  nobody where a man was -> ERR.bases.dropOut[1][2][0]: the runner on base 2 ends at null
+  p one number (744's form) -> ERR.steal.p: not three chances (second with third empty, second with third taken, third)
+  p two numbers -> ERR.steal.p: not three chances (second with third empty, second with third taken, third)
+  who one map -> ERR.steal.who: not two maps (second, third)
+  who short by .01 -> ERR.steal.who[1]: the shares sum to 0.9901
+  who the first baseman -> ERR.steal.who[0]: no position 1B
+  alone short -> ERR.steal.alone: the shares sum to 0.9500000000000001
+  third two shares -> ERR.steal.third: not 3 shares
+refusals tried 21, not refused 0
+  differs: r24-07b2y3d/y6.json: loads -> ERR.bases.fumble: not two out states (under two out, two out)
+  differs: r24-07b2y3d/y6f.json: loads -> ERR.bases.wild: not two out states (under two out, two out)
+  differs: r24-07b2y3d/y6n.json: loads -> ERR.bases.fumble: not two out states (under two out, two out)
+committed arms 755, loads with the old loader to loads with the new: {"true to true":623,"false to false":129,"true to false":3}

@@ -43,8 +43,10 @@ module.exports = function (t) {
   t.test('after an error: the endings come by their shares', () => {
     const w = table(0), seen = [0, 0, 0]; let n = 0;
     for (const o2 of [0, 1]) w[o2][0] = [[0.5, 1, null, null, null], [0.3, 2, null, null, null], [0.2, 3, null, null, null]];
-    play(14, { throw: 0, fly: 0, ground: 0.8, bases: { fumble: w } }, 'as:', (p, occ) => { if (p.code === 'E' && !occ) { n++; seen[p.batter - 1]++; } });
-    assert.ok(n > 60, 'errors ' + n);
+    for (const o2 of [0, 1]) w[o2][1] = [[1, 4, 4, null, null]]; // everybody home, the batter too
+    let home = 0;
+    play(14, { throw: 0, fly: 0, ground: 0.8, bases: { fumble: w } }, 'as:', (p, occ) => { if (p.code === 'E' && !occ) { n++; seen[p.batter - 1]++; } if (p.code === 'E' && occ === 1) { home++; assert.deepStrictEqual([p.batter, p.runners[0]], [4, 4]); } });
+    assert.ok(n > 60 && home > 4, 'errors ' + n + ', all home ' + home);
     [0.5, 0.3, 0.2].forEach((s, i) => assert.ok(Math.abs(seen[i] / n - s) < 4 * Math.sqrt(s * (1 - s) / n), seen.join() + ' of ' + n));
   });
 
@@ -128,7 +130,10 @@ module.exports = function (t) {
   t.test('steal throw: mixed shares, each outcome seen and within four standard errors of its share; no such error after a break on a pickoff', () => {
     const W = { p: [1, 1, 1], alone: [0.7, 0.3], third: [0.3, 0.45, 0.25], who: [{ C: 0.5, SS: 0.3, P: 0.2 }, { '3B': 0.25, C: 0.45, P: 0.3 }] };
     const got = { who0: {}, who1: {}, alone: {}, third: {} }, add = (q, k) => { got[q][k] = (got[q][k] || 0) + 1; };
-    steals(125, 'sm:', W, (g, ev) => {
+    steals(125, 'sm:', W, (g, ev, B3) => {
+      const box = B3.box.build(g); // each error on the line of the position charged, the pitcher's too
+      for (const side of [0, 1]) for (const pos of ['C', 'P', 'SS', '3B']) assert.strictEqual(box.teams[side].fielding.filter((r) => r.pos === pos).reduce((s, r) => s + r.E, 0),
+        g.log.filter((e) => e.h !== side && ((e.e === 'sbe' && e.pos === pos) || (e.e === 'pa' && (e.res === 'E' ? e.fl : e.err && e.err.pos) === pos) || e.fe === pos || (e.res === 'CI' && pos === 'C') || (e.e === 'poe' && pos === 'P'))).length, 'box line of ' + pos);
       for (const e of ev) { const k = e.bs.indexOf(e.r); add('who' + (k - 1), e.pos); if (k === 1 && !(e.bs[2] && g.walkoff && g.log.indexOf(e) === g.log.length - 3)) add(e.bs[2] ? 'third' : 'alone', e.n); }
     });
     for (const [q, want] of [['who0', W.who[0]], ['who1', W.who[1]], ['alone', { 1: 0.7, 2: 0.3 }], ['third', { 0: 0.3, 1: 0.45, 2: 0.25 }]]) {
