@@ -1,0 +1,16 @@
+balls in the steps 642173 ; for F 684579 ; side thirds cut at -0.28 0.20 ft toward the hitter, height at 1.81 2.14 2.41 2.68 3.00
+ step -8: of the mix at each width full 36.7 side let go 35.0 height thirds 17.2 height let go 9.5 strikes let go 0.4 depth 6 in 0.8 kind only 0.5
+ step -6: of the mix at each width full 61.5 side let go 26.3 height thirds 7.5 height let go 3.7 strikes let go 0.9 depth 6 in 0.2 kind only 0.0
+ step -4: of the mix at each width full 81.5 side let go 14.1 height thirds 2.6 height let go 1.7 strikes let go 0.1 depth 6 in 0.0 kind only 0.0
+ step -2: of the mix at each width full 91.4 side let go 6.8 height thirds 1.1 height let go 0.6 strikes let go 0.0 depth 6 in 0.0 kind only 0.0
+ step +0: of the mix at each width full 94.8 side let go 4.1 height thirds 0.6 height let go 0.4 strikes let go 0.0 depth 6 in 0.0 kind only 0.0
+ step +2: of the mix at each width full 94.2 side let go 4.4 height thirds 0.7 height let go 0.5 strikes let go 0.1 depth 6 in 0.1 kind only 0.0
+ step +4: of the mix at each width full 88.7 side let go 6.4 height thirds 2.5 height let go 1.7 strikes let go 0.5 depth 6 in 0.2 kind only 0.0
+ step +6: of the mix at each width full 74.5 side let go 13.7 height thirds 5.5 height let go 3.6 strikes let go 1.4 depth 6 in 0.6 kind only 0.6
+ step +8: of the mix at each width full 45.9 side let go 29.9 height thirds 7.9 height let go 10.2 strikes let go 1.8 depth 6 in 3.2 kind only 1.2
+ held mean of z by step 2.36 2.39 2.40 2.40 2.40 2.40 2.39 2.38 2.34 | as played 2.61 2.58 2.54 2.49 2.43 2.35 2.29 2.25 2.24
+ held mean of ins by step -0.07 -0.10 -0.08 -0.06 -0.04 -0.04 -0.04 -0.01 0.03 | as played -0.13 -0.13 -0.12 -0.09 -0.06 -0.01 0.03 0.08 0.12
+ held mean of dep by step 29.37 29.55 29.58 29.60 29.63 29.65 29.68 29.87 30.04 | as played 23.21 24.38 25.66 27.28 29.00 30.91 32.79 34.45 35.45
+games all 7045 2024 2348 2025 2349 2026 2348 even 3520 odd 3525 input 2346 judged 4699 | a full pass 0.3 s
+judged drawn 37 s
+2024 drawn 67 s

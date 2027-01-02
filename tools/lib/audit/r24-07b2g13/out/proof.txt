@@ -1,0 +1,4 @@
+files 59 59 59 | MLB swings 976332 | of 100 missed, foul, fair (25.4, 38.1, 36.5): 25.4 38.1 36.5 | fouls with no launch of 100 12.0 | games a year 2348 2349 2348
+touched, |d| to 9 (644,860): 644860
+fair, -4 to +4 (43.4 to 53.6): 43.4 to 53.6 | fouls 25 up (31.3 to 20.1): 31.3 to 20.1
+the turn inside cells (35.3 to 29.2, .826): 35.3 to 29.2, 0.826
