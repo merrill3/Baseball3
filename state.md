@@ -46055,3 +46055,82 @@ The slowest pitches stand out: ours miss 6.0 (.5) too many, and ours miss LESS t
   3. **Seeds 699 to 702 are spent; 703 to 706, held for a re-judge, are free again** (unplayed).
   4. **Next engine work: home on a ground ball** (738a), opened by its first sheet on a scratch copy (step 7b2q12, report 756; brief `07b2q12-home-on-a-grounder-sheet-1.md`): the infield in by state, and where the ball goes with a force at home. The loader's mend (751a ruling 2) rides with its build.
   5. DESIGN.md's errors line stays as it is until the errors' count is read at the switch-on.
+
+### 756. Step 7b2q12: home on a ground ball, sheet 1 (one candidate on a scratch copy). **The rows do NOT all reach, so there is no sheet. Two elsewhere with the bases full and nobody out is 34.4 of 100 for MLB's 25.6, +3.1 errors (limit 3). Two more are past two: two elsewhere with one out, 39.9 for 34.4 (+2.3), and outs at home on the force, 90 a league-season for 108 (-2.0). The other twelve are inside 1.7. The plan does what it was for: home first falls with exit speed, and out at home is level by the runner's speed. What misses is the throw to second, which today's rule chooses** (Jan 2, 2027; `claude/r24-07b2q12`; seasons 631 to 634; nothing in `js/`; NO VERDICT; `tools/lib/audit/r24-07b2q12/`, `plan.md` pushed before any candidate season)
+
+**Proof.** Repository: off `7aa3cff8`; `joined4` `3465cbbb`, `5ace56cc`; `joined4n` `8dd628a9`, `5d2acdbb`. My copy, recorders on and the lever null: the same (`joined4n`'s seed 8 wasn't run on it). Lever on: `2be7de05`, `6d459895`, "all checks passed". MLB's readers gave back 738's 1,527 plays and 312 outs. 738's table for `joined4`: home first 14.3 and 16.4 of 100 (`joined` 14.2, 15.9), out at home by the runner's thirds 19.9, 14.5, 10.1 (20.7, 14.7, 9.1). Home then another with none out moved most, 43 for 38 (error 5). This step changed nothing in `joined4`.
+
+**Decided before any candidate season (mine; the architect agreed):** exit speed and the score stay out of the choice, because part 3 judges by both; when the throw isn't home, today's rule picks among the rest.
+
+**1. The inputs, MLB alone** (of 100; 2024, 2025, 2026 in square brackets; every cell in `out/inputs.txt`)
+
+| Short or second | In, none out | In, one out | Half way, none; one |
+|---|---|---|---|
+| Third alone | 61 [58 71 56] | 69 [68 69 70] | 19; 10 |
+| Second and third | 35 [35 35 34] | 46 [44 43 51] | 16; 9 |
+| First and third | 14 [11 8 23] | 4 [2 5 4] | 23; 25 |
+| Loaded | 21 [19 19 23] | 12 [7 11 17] | 19; 22 |
+
+- **Loaded, by the score:** ahead by 3 or more, never in (0 of 104); level from the 7th 55; behind by 1 or 2 from the 7th 42.
+- **The corners follow the middle:** first base under 97 ft and third under 105 about as often as the middle is in or half way, at every score.
+- **Home first, loaded (none out; one out).** Short and second: back 1; 0, half way 10; 6, in 74; 60. First: back 14; 10, in 78; 69. Third: back 34; 11, in 75; 54. Pitcher and catcher 63; 56, whatever the plan (no start is tracked for them).
+- **The runner out on 89 of 100 throws home** (bounds 79 to 99). The lever holds 90.3, without the 4 throws the sources name as wild; our game adds its own.
+- **Pooled, being under 30 plays:** ahead by 3 or more in innings 1 to 3 with 4 to 6, and three more cells like it; short with second; pitcher with catcher; third base in, none out (22 plays), with first base; some starts (starred in `out/fit.txt`).
+- **Delivered?** In comes back within 3 of MLB in all eight states.
+
+**2. The fifteen rows** (errors in round brackets, each season in square ones; home first is the throws MLB's sources name, so our all-safe throws home are left out)
+
+| | MLB | `joined4` | Candidate | Gap in errors |
+|---|---|---|---|---|
+| Out at home, slow runner | 21.3 (2.0) | 19.9 | 17.6 (1.7) [13 20 20 19] | -1.4 |
+| middle | 20.0 (2.3) | 14.5 | 17.3 (1.5) [16 20 14 18] | -1.0 |
+| fast | 19.9 (1.9) | 10.1 | 20.3 (1.7) [19 22 19 21] | +.2 |
+| Home first, one out, under 75 mph | 25.9 (2.6) | 12.4 | 23.6 (2.4) [20 24 24 26] | -.6 |
+| 75 to 85 | 15.9 (2.7) | 15.0 | 14.6 (2.3) [14 27 9 8] | -.4 |
+| 85 to 95 | 17.6 (2.5) | 17.9 | 12.9 (1.9) [8 8 15 22] | -1.5 |
+| 95 to 105 | 7.0 (1.6) | 19.5 | 9.8 (1.8) [10 14 7 9] | +1.2 |
+| 105 up | 6.1 (3.4) | 19.7 | 13.3 (3.9) [5 17 19 16] | +1.4 |
+| Home then another, none out | 23.2 (3.6) | 43.4 | 25.0 (3.5) [34 24 23 18] | +.4 |
+| one out | 23.6 (3.2) | 30.3 | 31.0 (3.4) [26 35 25 35] | +1.6 |
+| **Two elsewhere, none out** | **25.6 (2.1)** | 36.9 | **34.4 (2.0)** [39 34 29 36] | **+3.1** |
+| **one out** | **34.4 (1.7)** | 35.6 | **39.9 (1.6)** [43 37 43 37] | **+2.3** |
+| Home first, level from the 7th, none out | 66.7 (8.2) | 23.1 | 51.4 (8.4) [50 38 62 75] | -1.3 |
+| one out | 39.0 (5.4) | 34.8 | 27.1 (5.8) [15 50 6 33] | -1.5 |
+| **Outs at home, a league-season** | **108 (7)** | 79 | **90 (5)** [81 103 85 91] | **-2.0** |
+
+- **Luck?** Two draws of MLB's own plays, 1,000 times: no row past two in 50 of 100, one in 34, two in 12, three or more in 3; any past three in 4. So three past two with one past three is not what a sound build shows. `joined4` has nine and seven.
+- **Home first in all, our all-safe throws in, MLB with .44 of its choices:** 29.5 for 29.3 with none out, 17.3 for 18.7 with one.
+- **The bounds** move the share of throws that get the runner, not the outs: the more of MLB's all-safe choices went home, the more throws for the same outs. Not played at the bounds.
+
+**3. Why it misses** (`out/why.txt`, written after the rows were seen; nothing sized on it)
+- **Two elsewhere: too many throws to second.** Of 100, second 50 for MLB's 42 with none out and 59 for 52 with one; first 10 for 15 in both. Once thrown, two are turned about as often: 65 for 58, and 62 for 62. By who has it, none out: first base 17 for 1 (two elsewhere of 100 of theirs), second 47 for 30, short 51 for 44. Off the plan it was there already (+3.9).
+- **MLB's all-safe choices** (6 and 4 of 100) are partly failed throws to second. Ours has none away from home in the log, because the reader can't see them.
+- **Outs at home:** loaded plays 491 a season for MLB's 527; thrown home 21.3 of 100 for 22.2; out on 86.2 (1.7) of them for 89.2, 12 of the 390 lost to our own errors (MLB names 4 of 307). Three small shortfalls, not one.
+- **The hard ball with one out reaches,** and the choice without exit speed is enough within luck: 95 mph up together 10.5 for 6.8, +1.7 errors. What follows doesn't: two elsewhere on those balls 60 for 47.
+
+**4. The guards**
+
+| Hits of 100 low balls, runner on third | MLB | `joined4` | Candidate | Gap in errors |
+|---|---|---|---|---|
+| All | 30.6 (.6) | 26.6 | 32.1 (.6) | +1.8 |
+| Third alone, none; one out | 29.2; 33.6 | 29.0; 25.6 | 35.7; 34.1 | +1.7; +.2 |
+| **First and third, none; one out** | 30.9; **27.9** | 28.0; 28.0 | 33.5; **33.4** | +.6; **+3.4** |
+| Second and third, none; one out | 29.8; 32.7 | 27.6; 26.9 | 31.2; 35.6 | +.5; +.9 |
+| Loaded, none; one out | 29.2; 30.1 | 25.3; 24.5 | 27.3; 27.1 | -.5; -1.0 |
+
+- **In less back at short and second:** ours +10.8, MLB +10.8 (28.5 in, 17.7 back). Ours are the balls nearest them by direction, so only the step compares.
+- 🚩 **First and third, one out, is a fault in my table of places.** The tracked squares put a first baseman who holds the runner at 43 to 44 degrees; `BALL.spots.first`, from the positioning pages, has 41 on the same duty. So mine stands about 3 degrees too near the line and opens the hole. A later sheet should take that off. How much of the +5.5 it explains isn't measured.
+- **The ground ball's 75:** past two errors, 1 against `joined4`, 3 against `joined4n`, the null pair 0; none past three. The first baseman's wild throws (.86 of 100 for `joined4`'s .69, MLB .31) are in both.
+- **The steal's 30:** past two errors, 1 against `joined4` (a foot farther at the catch, toward MLB), 0 against `joined4n`, the null pair 0.
+- **Double plays a game** 1.418 (.005) for 1.390 (.018). **Balls in play a game** 51.20 for 51.14. **Runs a team-game** 4.357 (.017) for 4.320 (.013): +.037 (.021); against `joined4n` +.015 (.044).
+
+**What cancels.** More hits through a drawn-in infield against more outs at home: runs hardly move. With one out, home first was right in total before (16.4 for 16.7), from soft balls too seldom and hard ones too often. Hits on all low balls come near MLB with first and third too high and loaded a little low.
+
+**Told and got.** *The architect's:* (1) level within 3 across the thirds: **yes** (17.3 to 20.3). (2) Hits rise by about 639's: **yes** (26.6 to 32.1; 639 had 26.5 to 32.3); the 75 within the null pair plus two: **yes against `joined4`, no by one row against `joined4n`.** (3) Outs at home 95 to 120: **no, 90.** (4) Runs under .03: **no by the middle value (+.037), not proved.** *Mine:* (1) level within 4: **yes.** (2) Hard balls 5 or more over: **no, 3.7.** (3) Home then another 25 to 32: **yes** (25, 31). (4) Two elsewhere 28 to 33; 33 to 37: **no** (34.4, 39.9). (5) Level from the 7th 50 to 62; 30 to 40: **yes; no** (51, 27). (6) Outs at home 95 to 115: **no.** (7) Hits up 2 to 5: **no, 5.5.** (8) At least one row past two: **yes, three.**
+
+**Chosen after rows were seen:** the reads of part 3 and the pooled 95 mph row. **After MLB's depths were seen, before any season:** the 97 and 105 ft lines for the corners; the all-safe throws home given to those who are in.
+**A fault of mine:** the recorder saved the ball's direction blank. I stopped the candidate's four seasons about three minutes in, unread, and played the same seeds again; the lever didn't change.
+**Not verified:** 2 of the 75 (wild throws by first base and the pitcher) are read as they stand, not by own throws as 741 mended them. All four infielders are taken to move by one plan: one start a play is tracked. `node tools/test.js` and the browser check weren't run (`js/` untouched).
+**Needs a ruling (no second candidate was tried):** whether the choice of second over first with the bases full comes into this goal. It is `BALL.two`'s, and it is the row that fails.
+**Rebuild:** `HANDOFF.md`. **Branch:** `claude/r24-07b2q12`; no pull request; none of the five docs changed.
+The information used here was obtained free of charge from and is copyrighted by Retrosheet, www.retrosheet.org.
