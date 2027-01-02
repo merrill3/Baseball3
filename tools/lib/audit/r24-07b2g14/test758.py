@@ -1,0 +1,12 @@
+# the machinery on made-up balls (no MLB, none of ours): known answers come back; resampling weights equal repeated balls; the .1 grid.   python3 -I -B -W ignore test758.py
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from lib758 import *; import time
+r=np.random.default_rng(1); n=600000; u=r.integers(0,300,n); sw=3+u/150; gm=np.sort(r.integers(0,2400,n)); dep=r.normal(30,7,n); z=r.normal(2.5,.6,n); d=r.normal(0,1,n)*sw+.2*(dep-30)-1.5*(z-2.5); wide=u>=200
+res=np.where(r.random(n)<.25,0,np.where(r.random(n)<.5+.02*d+.1*wide-.1/3,2,1)); aa=r.normal(8,5,n); la=np.round(aa+r.normal(5,35-.8*d)); q=pd.DataFrame(dict(y=2024+gm//800,gm=gm,odd=gm%2,who=u,unit=u*2,mph=r.normal(90,5,n),ins=r.normal(0,.6,n),z=z,bs=70+d,dep=dep,aa=aa,ad=(dep-30)*1.5+r.normal(0,5,n),la=la,ev=np.round(r.normal(85+.5*d,12),1),st=r.integers(0,3,n),res=res,kind=r.integers(0,3,n))); q.loc[(res==1)&(r.random(n)<.12),['la','ev']]=np.nan
+M=own(q); A=prepare(M); S=Side(M,A); o=np.ones(S.ng); t0=time.time(); a=S.rows(o); print('a pass %.2f s, rows %d, nans %d; full cells keep %.1f of 100; thirds cut at'%(time.time()-t0,len(a),np.isnan(a).sum(),100*A['mix'].sum()/A['allmix'].sum()),A['tc'].round(2))
+print('fair by step (truth 50 + 2d, the wide hitters\' +10 held out of the slope)',a[IA[0]].round(1)); print('turn SD (35 - .8d)',a[IB[0]].round(1)); print('speed 50th (85 + .5d)',a[ID[7:14]].round(2)); print('F',a[IF].round(3))
+m=np.bincount(r.choice(S.ng,S.ng),minlength=S.ng); b=S.rows(m); x=M.iloc[np.repeat(np.arange(n),m[M.gm.values])]; T=S.__class__(M,A)   # the same balls repeated, on the same thirds
+keyq=lambda D,c:None; T=object.__new__(Side); T.A=A; T.ng=S.ng
+for c in 'thfa': g=getattr(S,c)['gm']; i=np.repeat(np.arange(len(g)),m[g]); setattr(T,c,{k:v[i] for k,v in getattr(S,c).items()}); setattr(T,'_'+c,i)
+T.un=S.un[T._t]; T.ts=S.ts[T._t]; T.key=S.key[T._t]; k=np.isfinite(T.t['u']); T.ku=np.flatnonzero(k); T.gu=pd.factorize(T.t['cell'][k]*7+T.t['s'][k])[0]; T.ga=pd.factorize(T.a['cell'])[0]; c=T.rows(o); i=[j for j in range(NR) if j not in IE[0]]; print('weights against repeated balls, largest gap %.2g'%np.nanmax(np.abs(b-c)[i]))
+v=r.normal(85,12,400000); print('the .1 grid: quantiles of made-up speeds read exactly, and off the grid',np.percentile(v,PQ).round(3),evq(np.round(v,1),np.zeros(len(v),int),np.ones(len(v)),1,PQ).ravel().round(3))
+print('way 2 moves the fouls 25 up',(S.rows(o,2)-a)[IA[1]].round(1))
